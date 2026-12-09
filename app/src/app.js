@@ -613,6 +613,8 @@
       });
     }
     window.addEventListener("online", function () { run(); });
+    // while the app is open, check for new answers and other devices' changes every minute
+    setInterval(function () { if (cfg.code && document.visibilityState === "visible") run(); }, 60000);
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "hidden" && cfg.pending) run();
       if (document.visibilityState === "visible") run();
