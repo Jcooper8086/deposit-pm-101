@@ -9,7 +9,7 @@
 
   // ---------- storage ----------
   function blank() {
-    return { v: 1, started: new Date().toISOString(), lastVisit: null, resetAt: 0, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, coachLink: "", iosHintDismissed: false, stamps: {} };
+    return { v: 1, started: new Date().toISOString(), lastVisit: null, resetAt: 0, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, questions: {}, coachLink: "", iosHintDismissed: false, stamps: {} };
   }
   function load() {
     try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.v === 1) return Object.assign(blank(), s); } catch (e) {}
@@ -193,13 +193,107 @@
     if (day.objectives) h += "<div class='card'><h3 style='margin-top:0'>Objectives</h3>" + md(day.objectives) + "</div>";
     (day.lessons || []).forEach(function (l, i) {
       var key = day.id + ":" + i, done = !!state.lessons[key];
-      h += "<details class='lesson'" + (i === firstUnread(day) ? " open" : "") + "><summary><span>" + esc(l.title) + "</span><span class='pill " + (done ? "ok" : "") + "'>" + (done ? "Done" : "To read") + "</span></summary>" +
-        "<div class='body'>" + md(l.body) + "<label class='check'><input type='checkbox' data-lesson='" + esc(key) + "'" + (done ? " checked" : "") + "> I've read and understood this lesson</label></div></details>";
+      h += "<details class='lesson'" + (i === firstUnread(day) || openAsk === day.id + ":" + i ? " open" : "") + "><summary><span>" + esc(l.title) + "</span><span class='pill " + (done ? "ok" : "") + "'>" + (done ? "Done" : "To read") + "</span></summary>" +
+        "<div class='body'>" + md(l.body) + "<label class='check'><input type='checkbox' data-lesson='" + esc(key) + "'" + (done ? " checked" : "") + "> I've read and understood this lesson</label>" + askBox(day, i, l) + "</div></details>";
     });
     (day.extra || []).forEach(function (x) { h += "<details class='lesson'><summary><span>" + esc(x.title) + "</span></summary><div class='body'>" + md(x.body) + "</div></details>"; });
     if (day.quiz && day.quiz.length) h += "<div class='row' style='margin-top:16px'><a class='btn primary' href='#/day/" + esc(day.id) + "/leader'>Next: leader questions</a></div>";
     return h;
   }
+  // ---------- questions ----------
+  var openAsk = null;
+  function qList(filter) {
+    return Object.keys(state.questions || {}).map(function (k) { return state.questions[k]; })
+      .filter(function (q) { return q && !q.deleted && (!filter || filter(q)); })
+      .sort(function (a, b) { return (a.askedAt || 0) - (b.askedAt || 0); });
+  }
+  function newId() { return "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function addQuestion(text, day, lessonIdx, kind) {
+    var d = day ? findDay(day) : null, l = d && lessonIdx !== null && lessonIdx !== undefined ? (d.lessons || [])[lessonIdx] : null;
+    var q = { id: newId(), kind: kind || "question", day: d ? String(d.id) : null, lesson: l ? lessonIdx : null, lessonTitle: l ? l.title : (d ? d.title : ""), q: text, a: "", askedAt: Date.now(), answeredAt: 0 };
+    state.questions[q.id] = q; touch("questions/" + q.id); save();
+    return q;
+  }
+  function askPrompt(q) {
+    var where = q.day ? "Day " + q.day + (q.lessonTitle ? ", " + q.lessonTitle : "") : "the course";
+    return "Using my Deposit PM 101 connector, read " + where + " and answer my question below in plain language, grounded in the lesson and current sources where needed. " +
+      "Then save your answer to the app with answer_question (question id " + q.id + ").\n\nQuestion: " + q.q;
+  }
+  function askNow(q) {
+    var text = askPrompt(q);
+    try { if (navigator.clipboard) navigator.clipboard.writeText(text); } catch (e) {}
+    window.open("https://claude.ai/new", "_blank", "noopener");
+    alertBox("Question copied. Paste it into Claude and send.");
+  }
+  function qaHtml(q, showWhere) {
+    var h = "<div class='qa' data-qid='" + esc(q.id) + "'>";
+    if (showWhere) h += "<div class='muted small'>" + (q.kind === "feedback" ? "<span class='pill'>Feedback</span> " : "") + (q.day ? "<a href='#/day/" + esc(q.day) + "'>Day " + esc(q.day) + "</a>" + (q.lessonTitle ? " · " + esc(q.lessonTitle) : "") : "General") + " · " + new Date(q.askedAt).toLocaleDateString() + "</div>";
+    h += "<p class='q'><strong>" + (q.kind === "feedback" ? "Feedback" : "You asked") + ":</strong> " + inline(q.q) + "</p>";
+    if (q.a) h += "<div class='a'><div class='muted small'>Claude answered" + (q.answeredAt ? " · " + new Date(q.answeredAt).toLocaleDateString() : "") + "</div>" + md(q.a) + "</div>";
+    else if (q.kind !== "feedback") h += "<p class='muted small'>Waiting for an answer. In Claude, say \"answer my course questions\", or tap Ask now.</p>";
+    h += "<div class='row'>" + (!q.a && q.kind !== "feedback" ? "<button data-qnow='" + esc(q.id) + "'>Ask now</button>" : "") + "<button data-qdel='" + esc(q.id) + "'>Delete</button></div></div>";
+    return h;
+  }
+  function askBox(day, i, l) {
+    if (day.private) return "";
+    var key = day.id + ":" + i, list = qList(function (q) { return q.day === String(day.id) && q.lesson === i; });
+    var open = openAsk === key || list.some(function (q) { return !q.a; });
+    return "<details class='ask'" + (open ? " open" : "") + " data-askkey='" + esc(key) + "'><summary>Ask any questions" + (list.length ? " (" + list.length + ")" : "") + "</summary>" +
+      list.map(function (q) { return qaHtml(q, false); }).join("") +
+      "<textarea data-askinput='" + esc(key) + "' placeholder='What would you like to know more about? Type or use your keyboard microphone.'></textarea>" +
+      "<div class='row'><button class='primary' data-asksave='" + esc(key) + "'>Save question</button><button data-asknow='" + esc(key) + "'>Save and ask Claude now</button></div></details>";
+  }
+  function wireQuestions(rerender) {
+    app.querySelectorAll("[data-asksave],[data-asknow]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var key = b.dataset.asksave || b.dataset.asknow, ta = app.querySelector("[data-askinput='" + key + "']");
+        var text = (ta.value || "").trim(); if (!text) return alertBox("Type a question first.");
+        var parts = key.split(":"), q = addQuestion(text, parts[0], Number(parts[1]));
+        openAsk = key;
+        if (b.dataset.asknow) askNow(q); else alertBox("Saved. It's in My questions too.");
+        rerender();
+      });
+    });
+    app.querySelectorAll("[data-qnow]").forEach(function (b) { b.addEventListener("click", function () { var q = state.questions[b.dataset.qnow]; if (q) askNow(q); }); });
+    app.querySelectorAll("[data-qdel]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Press again to delete"; return; }
+        var q = state.questions[b.dataset.qdel]; if (!q) return;
+        q.deleted = true; q.q = ""; q.a = ""; touch("questions/" + q.id); save(); rerender();
+      });
+    });
+  }
+  function viewQuestions(filter) {
+    filter = filter || "all";
+    var all = qList(), open = all.filter(function (q) { return !q.a && q.kind !== "feedback"; });
+    var shown = all.filter(function (q) { return filter === "open" ? (!q.a && q.kind !== "feedback") : filter === "answered" ? !!q.a : filter === "feedback" ? q.kind === "feedback" : true; });
+    var h = "<h1>My questions</h1><p class='muted'>Every question you ask in a lesson collects here with its answer. " + all.length + " total, " + open.length + " waiting for an answer.</p>" +
+      "<div class='tabs'>" + [["all", "All"], ["open", "Waiting"], ["answered", "Answered"], ["feedback", "Feedback"]].map(function (t) { return "<a href='#/questions/" + t[0] + "'" + (t[0] === filter ? " class='active'" : "") + ">" + t[1] + "</a>"; }).join("") + "</div>" +
+      "<div class='card'><h3 style='margin-top:0'>Ask a general question or send feedback</h3><textarea id='gq' placeholder='A question about anything in the course, or feedback on the course itself.'></textarea>" +
+      "<div class='row'><button class='primary' id='gq-q'>Save as question</button><button id='gq-f'>Save as feedback</button></div></div>" +
+      "<div class='row'><button id='q-copy'>Copy all for review</button><button id='q-synth'>Copy a synthesis prompt for Claude</button></div>";
+    var byDay = {};
+    shown.forEach(function (q) { var k = q.day || "General"; (byDay[k] = byDay[k] || []).push(q); });
+    var keys = Object.keys(byDay).sort(function (a, b) { return a === "General" ? 1 : b === "General" ? -1 : Number(a) - Number(b) || String(a).localeCompare(b); });
+    if (!keys.length) h += "<div class='card'>Nothing here yet. Open any lesson and use Ask any questions under the checkbox.</div>";
+    keys.forEach(function (k) {
+      var d = findDay(k);
+      h += "<h2>" + (k === "General" ? "General" : "Day " + esc(k) + (d ? ": " + esc(d.title) : "")) + "</h2><div class='card'>" + byDay[k].map(function (q) { return qaHtml(q, true); }).join("") + "</div>";
+    });
+    app.innerHTML = h;
+    wireQuestions(function () { viewQuestions(filter); });
+    function saveGeneral(kind) { var t = document.getElementById("gq").value.trim(); if (!t) return alertBox("Type something first."); addQuestion(t, null, null, kind); alertBox("Saved."); viewQuestions(filter); }
+    document.getElementById("gq-q").addEventListener("click", function () { saveGeneral("question"); });
+    document.getElementById("gq-f").addEventListener("click", function () { saveGeneral("feedback"); });
+    function copy(text, msg) { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { alertBox(msg); }, function () { alertBox("Could not copy on this device."); }); }
+    document.getElementById("q-copy").addEventListener("click", function () {
+      copy(all.map(function (q) { return "## " + (q.day ? "Day " + q.day + (q.lessonTitle ? ": " + q.lessonTitle : "") : "General") + (q.kind === "feedback" ? " (feedback)" : "") + "\n\n**Q:** " + q.q + "\n\n" + (q.a ? "**A:** " + q.a : "_Not answered yet._"); }).join("\n\n---\n\n"), "Copied " + all.length + " items.");
+    });
+    document.getElementById("q-synth").addEventListener("click", function () {
+      copy("Using my Deposit PM 101 connector, read all my questions and answers with list_my_questions (status all). Synthesize them: the main themes, what they say about gaps in my understanding, which lessons to revisit, follow-up questions a deposit leader should be ready for, and any feedback that should change the course.", "Prompt copied. Paste it into Claude.");
+    });
+  }
+
   function firstUnread(day) {
     for (var i = 0; i < (day.lessons || []).length; i++) if (!state.lessons[day.id + ":" + i]) return i;
     return -1;
@@ -288,6 +382,7 @@
   }
 
   function wireDay(day, tab) {
+    wireQuestions(function () { viewDay(day.id, tab); });
     app.querySelectorAll("[data-lesson]").forEach(function (cb) {
       cb.addEventListener("change", function () {
         if (cb.checked) state.lessons[cb.dataset.lesson] = new Date().toISOString(); else delete state.lessons[cb.dataset.lesson];
@@ -367,7 +462,7 @@
       "<label class='btn'>Load a module<input type='file' id='module' accept='application/json,.json' hidden></label>" +
       (modules.length ? "<ul>" + modules.map(function (m, i) { return "<li>" + esc(m.title) + " <button data-rm='" + i + "'>Remove</button></li>"; }).join("") + "</ul>" : "") + "</div>";
     if (/^https?:$/.test(location.protocol)) h += "<div class='card'><h3 style='margin-top:0'>Download the course</h3><p class='muted'>This site already works offline once loaded, and you can install it from your browser menu (Add to Home Screen or Install app). You can also download the whole course as a single file that opens in any browser with no internet connection.</p><a class='btn' href='deposit-pm-101-offline.html' download>Download single-file copy</a></div>";
-    h += "<div class='card'><h3 style='margin-top:0'>Start over</h3><p class='muted'>Clears all progress, scores and notes on this device, and on your other devices if sync is on.</p><button id='reset'>Reset progress</button></div>";
+    h += "<div class='card'><h3 style='margin-top:0'>Start over</h3><p class='muted'>Clears all progress, scores and notes on this device, and on your other devices if sync is on. Your questions and answers are kept.</p><button id='reset'>Reset progress</button></div>";
     h += "<p class='muted'>Course version " + esc(COURSE.version) + " · content dated " + esc(COURSE.asOf || "") + ". Sources are cited on every day; check time-sensitive rules before relying on them.</p>";
     app.innerHTML = h;
     Sync.wire();
@@ -400,7 +495,7 @@
       b.addEventListener("click", function () { modules.splice(Number(b.dataset.rm), 1); localStorage.setItem(MODULE_KEY, JSON.stringify(modules)); viewSettings(); });
     });
     document.getElementById("reset").addEventListener("click", function () {
-      if (document.getElementById("reset").dataset.armed) { state = blank(); state.resetAt = Date.now(); save(); alertBox("Progress cleared" + (Sync.code() ? " on every synced device." : ".")); viewSettings(); }
+      if (document.getElementById("reset").dataset.armed) { var keepQ = state.questions || {}, keepStamps = {}; Object.keys(state.stamps || {}).forEach(function (k) { if (k.indexOf("questions/") === 0) keepStamps[k] = state.stamps[k]; }); state = blank(); state.resetAt = Date.now(); state.questions = keepQ; state.stamps = keepStamps; save(); alertBox("Progress cleared" + (Sync.code() ? " on every synced device." : ".")); viewSettings(); }
       else { document.getElementById("reset").dataset.armed = "1"; document.getElementById("reset").textContent = "Press again to confirm"; }
     });
   }
@@ -451,7 +546,7 @@
         var p = needPush ? api("PUT", cfg.code, { state: state }).then(function (r2) { apply(r2.state); }) : Promise.resolve();
         return p.then(function () {
           cfg.pending = false; cfg.lastSync = Date.now(); lastError = ""; persist();
-          if (changedLocal && !/\/(quiz|sim)$/.test(location.hash)) route(true);
+          if (changedLocal && !/\/(quiz|sim)$/.test(location.hash) && !(document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName))) route(true);
         });
       }).catch(function (e) { lastError = e.message || "Sync failed."; })
         .then(function () { busy = false; refreshStatus(); });
@@ -471,7 +566,12 @@
         h += "<p>Your sync code: <strong style='font-size:20px;letter-spacing:.06em'>" + esc(cfg.code) + "</strong></p>" +
           "<p class='muted'>Enter this code on your other devices to share progress, scores and notes. Keep it private: anyone with the code can see and change your progress. Private modules stay on each device.</p>" +
           "<p class='muted' id='sync-status'>" + esc(status()) + "</p>" +
-          "<div class='row'><button id='sync-now' class='primary'>Sync now</button><button id='sync-copy'>Copy code</button><button id='sync-off'>Turn off on this device</button></div>";
+          "<div class='row'><button id='sync-now' class='primary'>Sync now</button><button id='sync-copy'>Copy code</button><button id='sync-off'>Turn off on this device</button></div>" +
+          "</div><div class='card'><h3 style='margin-top:0'>Connect Claude to your course</h3>" +
+          "<p class='muted'>Lets Claude, on your own Claude plan, read the lessons, answer the questions you save here, and write the answers back into the right lesson. Add it once and it works in Claude on your phone, tablet and computer.</p>" +
+          "<ol><li>In Claude, open Settings, then Connectors (or Customize, then Connectors), and choose Add custom connector.</li><li>Name it Deposit PM 101 and paste this address. Leave sign-in off.</li><li>In a chat, say \"answer my course questions\".</li></ol>" +
+          "<p><code id='mcp-url' style='word-break:break-all'>" + esc(location.origin + "/mcp/" + cfg.code) + "</code></p>" +
+          "<div class='row'><button id='mcp-copy'>Copy connector address</button></div><p class='muted'>The address contains your sync code, so keep it private.</p>";
       } else {
         h += "<p class='muted'>Use one private code to keep your progress in step on your iPhone, iPad and computer. No account needed. Works offline and catches up when you reconnect.</p>" +
           "<div class='row'><button id='sync-new' class='primary'>Create a sync code</button></div>" +
@@ -500,6 +600,10 @@
           .catch(function (e) { refreshStatus(e.message); });
       });
       on("sync-now", function () { run(true).then(function () { refreshStatus(); }); });
+      on("mcp-copy", function () {
+        var u = location.origin + "/mcp/" + cfg.code;
+        (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { alertBox("Connector address copied."); }, function () { alertBox(u); });
+      });
       on("sync-copy", function () {
         (navigator.clipboard ? navigator.clipboard.writeText(cfg.code) : Promise.reject()).then(function () { alertBox("Code copied."); }, function () { alertBox(cfg.code); });
       });
@@ -523,6 +627,7 @@
     setNav(parts[0]);
     if (parts[0] === "day") viewDay(decodeURIComponent(parts[1] || ""), parts[2]);
     else if (parts[0] === "review") viewReview();
+    else if (parts[0] === "questions") viewQuestions(parts[1]);
     else if (parts[0] === "settings") viewSettings();
     else viewHome();
     if (!fromSync && !/\/(quiz|sim)$/.test(hash)) window.scrollTo(0, 0);

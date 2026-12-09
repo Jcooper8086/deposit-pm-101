@@ -10,7 +10,7 @@ export function mergeProgress(a, b) {
     v: 1,
     started: [a.started, b.started].filter(Boolean).sort()[0] || new Date().toISOString(),
     lastVisit: [a.lastVisit, b.lastVisit].filter(Boolean).sort().pop() || null,
-    resetAt, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, coachLink: "", iosHintDismissed: false, stamps: {}
+    resetAt, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, questions: {}, coachLink: "", iosHintDismissed: false, stamps: {}
   };
   const pick = (path, va, vb) => {
     const ta = sa[path] || 0, tb = sb[path] || 0;
@@ -52,6 +52,21 @@ export function mergeProgress(a, b) {
     q.completed = !!((qa && qa.completed) || (qb && qb.completed));
     out.quiz[k] = q;
     if (r.t) out.stamps[path] = r.t;
+  }
+  // questions: kept through resets (they are for later review). Newest edit wins for the
+  // question itself; the most recent answer is kept even if the other side edited later.
+  const ka = a.questions || {}, kb = b.questions || {};
+  for (const id of new Set([...Object.keys(ka), ...Object.keys(kb)])) {
+    const path = "questions/" + id, x = ka[id], y = kb[id];
+    const tx = sa[path] || 0, ty = sb[path] || 0;
+    const base = !x ? y : !y ? x : (ty > tx ? y : x);
+    if (!base) continue;
+    const q = Object.assign({}, base);
+    const ans = [x, y].filter(v => v && v.a).sort((m, n) => (m.answeredAt || 0) - (n.answeredAt || 0)).pop();
+    if (ans && !q.deleted) { q.a = ans.a; q.answeredAt = ans.answeredAt || 0; }
+    if ((x && x.deleted) || (y && y.deleted)) q.deleted = true;
+    out.questions[id] = q;
+    const t = Math.max(tx, ty); if (t) out.stamps[path] = t;
   }
   for (const f of ["coachLink", "iosHintDismissed"]) {
     const r = pick(f, a[f], b[f]);

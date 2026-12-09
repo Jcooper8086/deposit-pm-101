@@ -3,6 +3,7 @@
 // stored keys do not reveal codes. No accounts, no personal data beyond what the
 // learner types into their own notes.
 import { mergeProgress } from "./merge.mjs";
+import { handleMcp } from "./mcp.mjs";
 
 const CODE_RE = /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I
@@ -26,7 +27,7 @@ function newCode() {
 function cleanState(s) {
   if (!s || typeof s !== "object" || s.v !== 1) return null;
   const out = {};
-  for (const k of ["v", "started", "lastVisit", "resetAt", "lessons", "quiz", "sims", "leader", "notes", "coachLink", "iosHintDismissed", "stamps"]) {
+  for (const k of ["v", "started", "lastVisit", "resetAt", "lessons", "quiz", "sims", "leader", "notes", "questions", "coachLink", "iosHintDismissed", "stamps"]) {
     if (s[k] !== undefined) out[k] = s[k];
   }
   return out; // private modules are never part of synced state
@@ -35,6 +36,28 @@ function cleanState(s) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const mcp = /^\/mcp(?:\/([A-Za-z0-9-]+))?\/?$/.exec(url.pathname);
+    if (mcp) {
+      if (!env.SYNC) return json({ error: "Sync storage is not configured." }, 503);
+      let code = (mcp[1] || "").toUpperCase();
+      const auth = request.headers.get("authorization") || "";
+      if (!code && /^Bearer\s+/i.test(auth)) code = auth.replace(/^Bearer\s+/i, "").trim().toUpperCase();
+      if (code && !CODE_RE.test(code)) code = "";
+      const store = {
+        course: async () => {
+          const r = await env.ASSETS.fetch(new Request(new URL("/course-data.js", url.origin)));
+          const t = await r.text();
+          return JSON.parse(t.replace(/^\s*window\.COURSE_DATA\s*=\s*/, "").replace(/;\s*$/, ""));
+        },
+        read: async c => env.SYNC.get(await keyFor(c), "json"),
+        write: async (c, state) => {
+          const key = await keyFor(c), cur = await env.SYNC.get(key, "json");
+          const merged = cur && cur.state ? mergeProgress(cur.state, state) : mergeProgress(state, {});
+          await env.SYNC.put(key, JSON.stringify({ state: merged, updatedAt: Date.now() }));
+        }
+      };
+      return handleMcp(request, env, code, store);
+    }
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (!env.SYNC) return json({ error: "Sync storage is not configured." }, 503);
 
