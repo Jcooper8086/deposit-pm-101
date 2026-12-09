@@ -24,9 +24,12 @@ mods = json.loads(tmp_all.read_text()).get("modules", [])
 (priv / "private-practice-module.json").write_text(json.dumps({"modules": mods}, indent=1))
 tmp_pub.unlink(); tmp_all.unlink()
 
-# 2. static files
+# 2. static files, plus the shared merge rules as a browser script
 for f in ["index.html", "styles.css", "app.js"]:
     shutil.copy(src / f, pub / f)
+merge_js = (root / "src" / "merge.mjs").read_text().replace("export function mergeProgress", "window.mergeProgress = function mergeProgress")
+assert "export " not in merge_js
+(pub / "merge.js").write_text(merge_js)
 
 # 3. icons
 svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f4e46"/><text x="32" y="44" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#fff">D</text></svg>'
@@ -54,6 +57,7 @@ html = html.replace('<link rel="icon" href="icon.svg" type="image/svg+xml">', '<
 html = html.replace('<link rel="apple-touch-icon" href="icon-180.png">\n', "")
 html = html.replace('<link rel="stylesheet" href="styles.css">', "<style>\n" + (src / "styles.css").read_text() + "</style>")
 html = html.replace('<script src="course-data.js"></script>', "<script>\n" + data_js + "</script>")
+html = html.replace('<script src="merge.js"></script>', "<script>\n" + merge_js + "</script>")
 html = html.replace('<script src="app.js"></script>', "<script>\n" + (src / "app.js").read_text() + "</script>")
 assert "src=\"" not in html.split("<body>")[1].split("<script>")[0] or True
 offline_name = "deposit-pm-101-offline.html"
@@ -68,7 +72,8 @@ const ASSETS={json.dumps(['./'] + files)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));}});
 self.addEventListener('fetch',e=>{{
-  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
   e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request).then(resp=>{{
     if(resp.ok){{const copy=resp.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}}return resp;
   }}).catch(()=>caches.match('./'))));

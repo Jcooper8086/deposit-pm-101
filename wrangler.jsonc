@@ -1,6 +1,8 @@
 {
   "name": "deposit-pm-101",
   "compatibility_date": "2026-12-01",
-  // Static site only: Cloudflare serves ./public. No Worker code and no data leaves the browser.
-  "assets": { "directory": "./public" }
+  // Static course site in ./public. The Worker only answers /api/sync/* (optional progress sync by private code).
+  "main": "src/worker.js",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [{ "binding": "SYNC" }]
 }

@@ -4,7 +4,8 @@ A seven-day, bank-agnostic course to fluency in deposit product management, with
 
 - **Days:** 1 customer and business, 2 economics, 3 pricing, 4 product design and compliance, 5 customer journey and everyday experience, 6 business deposits and treasury, 7 running the function.
 - **Each day:** lessons, questions a deposit leader must answer, a knowledge check with explanations, a branching simulation, numbered sources.
-- **App:** no accounts, no tracking, no server. Progress stays in the browser (export/import a backup file). Works offline after the first visit, installs as an app, and offers a single-file download.
+- **App:** no accounts, no tracking. Progress is saved in the browser (export/import a backup file). Works offline after the first visit, installs as an app, and offers a single-file download.
+- **Optional sync:** Settings, Create a sync code, then enter that code on other devices. Progress, scores and notes are stored in Cloudflare KV under a SHA-256 hash of the code and merged item by item (newest change wins, quiz best scores never drop, a reset clears every synced device). Changes made offline queue and upload on reconnect. Private practice modules are never synced. The Worker (`src/worker.js`) only answers `/api/sync/*`; merge rules are in `src/merge.mjs` and shared with the browser.
 
 ## Edit and rebuild
 1. Edit `content/day*.md` (the source of truth).
@@ -12,6 +13,6 @@ A seven-day, bank-agnostic course to fluency in deposit product management, with
 3. Copy `/tmp/build/public/*` to `public/`, commit and push. Cloudflare redeploys from `main`.
 
 ## Deploy
-Cloudflare Workers static assets (`wrangler.jsonc` serves `./public`). Connect this repo in the Cloudflare dashboard under Workers & Pages, Create, Import a repository. No build command is needed.
+Cloudflare Workers with static assets (`wrangler.jsonc` serves `./public` and runs `src/worker.js` for `/api/*`). Connect this repo in the Cloudflare dashboard under Workers & Pages, Create, Import a repository. No build command is needed. The `SYNC` KV namespace is created automatically on first deploy; if it is not, create a KV namespace and bind it to the Worker as `SYNC`.
 
 Content as of December 9, 2026. Regulations and market data change; check the cited sources before relying on time-sensitive items.

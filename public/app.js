@@ -9,15 +9,17 @@
 
   // ---------- storage ----------
   function blank() {
-    return { v: 1, started: new Date().toISOString(), lastVisit: null, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, coachLink: "" };
+    return { v: 1, started: new Date().toISOString(), lastVisit: null, resetAt: 0, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, coachLink: "", iosHintDismissed: false, stamps: {} };
   }
   function load() {
     try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.v === 1) return Object.assign(blank(), s); } catch (e) {}
     return blank();
   }
   var state = load();
-  function save() {
+  function touch(path) { state.stamps = state.stamps || {}; state.stamps[path] = Date.now(); }
+  function save(fromSync) {
     state.lastVisit = new Date().toISOString();
+    if (!fromSync && typeof Sync !== "undefined") Sync.changed();
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { alertBox("Could not save progress on this device."); }
   }
   function loadModules() {
@@ -156,7 +158,7 @@
     if (state.coachLink) h += "<div class='card'>Your coaching thread: <a href='" + esc(state.coachLink) + "' target='_blank' rel='noopener'>open</a></div>";
     app.innerHTML = h;
     var iok = document.getElementById("ios-ok");
-    if (iok) iok.addEventListener("click", function () { state.iosHintDismissed = true; save(); viewHome(); });
+    if (iok) iok.addEventListener("click", function () { state.iosHintDismissed = true; touch("iosHintDismissed"); save(); viewHome(); });
   }
 
   function dayTabs(day, tab) {
@@ -282,23 +284,25 @@
   }
 
   function notesView(day) {
-    return "<p class='muted'>Private notes for this day, saved on this device.</p><textarea id='notes'>" + esc(state.notes[day.id] || "") + "</textarea><p class='muted' id='notes-status'></p>";
+    return "<p class='muted'>Private notes for this day. Saved on this device, and synced to your other devices if sync is on.</p><textarea id='notes'>" + esc(state.notes[day.id] || "") + "</textarea><p class='muted' id='notes-status'></p>";
   }
 
   function wireDay(day, tab) {
     app.querySelectorAll("[data-lesson]").forEach(function (cb) {
       cb.addEventListener("change", function () {
         if (cb.checked) state.lessons[cb.dataset.lesson] = new Date().toISOString(); else delete state.lessons[cb.dataset.lesson];
+        touch("lessons/" + cb.dataset.lesson);
         save(); viewDay(day.id, "learn");
       });
     });
     app.querySelectorAll("[data-leader]").forEach(function (b) {
-      b.addEventListener("click", function () { state.leader[b.dataset.leader] = b.dataset.val; save(); viewDay(day.id, "leader"); });
+      b.addEventListener("click", function () { state.leader[b.dataset.leader] = b.dataset.val; touch("leader/" + b.dataset.leader); save(); viewDay(day.id, "leader"); });
     });
     app.querySelectorAll("[data-q]").forEach(function (b) {
       b.addEventListener("click", function () {
         var st = state.quiz[day.id] = state.quiz[day.id] || { attempts: 0, best: 0, completed: false, missed: [] };
         st.current = st.current || {};
+        touch("quiz/" + day.id);
         st.current[b.dataset.q] = Number(b.dataset.o);
         if (Object.keys(st.current).length === day.quiz.length) {
           var right = day.quiz.filter(function (q) { return q.options[st.current[q.id]].correct; });
@@ -310,19 +314,20 @@
       });
     });
     var rt = document.getElementById("retake");
-    if (rt) rt.addEventListener("click", function () { state.quiz[day.id].current = {}; save(); viewDay(day.id, "quiz"); window.scrollTo(0, 0); });
+    if (rt) rt.addEventListener("click", function () { state.quiz[day.id].current = {}; touch("quiz/" + day.id); save(); viewDay(day.id, "quiz"); window.scrollTo(0, 0); });
     app.querySelectorAll("[data-d]").forEach(function (b) {
       b.addEventListener("click", function () {
         var st = state.sims[day.id] = state.sims[day.id] || { choices: [], done: false };
         st.choices[Number(b.dataset.d)] = Number(b.dataset.o);
+        touch("sims/" + day.id);
         if (st.choices.length === day.simulation.decisions.length) st.done = true;
         save(); var y = window.scrollY; viewDay(day.id, "sim"); window.scrollTo(0, y);
       });
     });
     var rs = document.getElementById("resim");
-    if (rs) rs.addEventListener("click", function () { state.sims[day.id].choices = []; save(); viewDay(day.id, "sim"); window.scrollTo(0, 0); });
+    if (rs) rs.addEventListener("click", function () { state.sims[day.id].choices = []; touch("sims/" + day.id); save(); viewDay(day.id, "sim"); window.scrollTo(0, 0); });
     var nt = document.getElementById("notes");
-    if (nt) nt.addEventListener("input", function () { state.notes[day.id] = nt.value; save(); document.getElementById("notes-status").textContent = "Saved."; });
+    if (nt) nt.addEventListener("input", function () { state.notes[day.id] = nt.value; touch("notes/" + day.id); save(); document.getElementById("notes-status").textContent = "Saved."; });
   }
 
   function viewReview() {
@@ -353,7 +358,7 @@
   }
 
   function viewSettings() {
-    var h = "<h1>Settings</h1>";
+    var h = "<h1>Settings</h1>" + Sync.card();
     h += "<div class='card'><h3 style='margin-top:0'>Back up or move your progress</h3><p class='muted'>Progress lives in this browser on this device. Export a backup file to keep it safe or move it to another device.</p>" +
       "<div class='row'><button id='export' class='primary'>Export progress</button><label class='btn'>Import progress<input type='file' id='import' accept='application/json,.json' hidden></label></div></div>";
     h += "<div class='card'><h3 style='margin-top:0'>Coaching thread link</h3><p class='muted'>Optional. Paste a link (for example to the conversation where you work through the course) to show it on the home page. Saved on this device only.</p>" +
@@ -362,9 +367,10 @@
       "<label class='btn'>Load a module<input type='file' id='module' accept='application/json,.json' hidden></label>" +
       (modules.length ? "<ul>" + modules.map(function (m, i) { return "<li>" + esc(m.title) + " <button data-rm='" + i + "'>Remove</button></li>"; }).join("") + "</ul>" : "") + "</div>";
     if (/^https?:$/.test(location.protocol)) h += "<div class='card'><h3 style='margin-top:0'>Download the course</h3><p class='muted'>This site already works offline once loaded, and you can install it from your browser menu (Add to Home Screen or Install app). You can also download the whole course as a single file that opens in any browser with no internet connection.</p><a class='btn' href='deposit-pm-101-offline.html' download>Download single-file copy</a></div>";
-    h += "<div class='card'><h3 style='margin-top:0'>Start over</h3><p class='muted'>Clears all progress, scores and notes on this device.</p><button id='reset'>Reset progress</button></div>";
+    h += "<div class='card'><h3 style='margin-top:0'>Start over</h3><p class='muted'>Clears all progress, scores and notes on this device, and on your other devices if sync is on.</p><button id='reset'>Reset progress</button></div>";
     h += "<p class='muted'>Course version " + esc(COURSE.version) + " · content dated " + esc(COURSE.asOf || "") + ". Sources are cited on every day; check time-sensitive rules before relying on them.</p>";
     app.innerHTML = h;
+    Sync.wire();
     document.getElementById("export").addEventListener("click", function () {
       var blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -373,13 +379,13 @@
     document.getElementById("import").addEventListener("change", function (e) {
       readJson(e.target.files[0], function (obj) {
         if (!obj || obj.v !== 1 || typeof obj.lessons !== "object") return alertBox("That file is not a progress backup from this app.");
-        state = Object.assign(blank(), obj); save(); alertBox("Progress imported."); viewSettings();
+        state = window.mergeProgress ? Object.assign(blank(), window.mergeProgress(state, obj)) : Object.assign(blank(), obj); save(); alertBox("Progress imported and merged."); viewSettings();
       });
     });
     document.getElementById("coach-save").addEventListener("click", function () {
       var v = document.getElementById("coach").value.trim();
       if (v && !/^https:\/\//.test(v)) return alertBox("Use a link that starts with https://");
-      state.coachLink = v; save(); alertBox("Saved.");
+      state.coachLink = v; touch("coachLink"); save(); alertBox("Saved.");
     });
     document.getElementById("module").addEventListener("change", function (e) {
       readJson(e.target.files[0], function (obj) {
@@ -394,7 +400,7 @@
       b.addEventListener("click", function () { modules.splice(Number(b.dataset.rm), 1); localStorage.setItem(MODULE_KEY, JSON.stringify(modules)); viewSettings(); });
     });
     document.getElementById("reset").addEventListener("click", function () {
-      if (document.getElementById("reset").dataset.armed) { state = blank(); save(); alertBox("Progress cleared."); viewSettings(); }
+      if (document.getElementById("reset").dataset.armed) { state = blank(); state.resetAt = Date.now(); save(); alertBox("Progress cleared" + (Sync.code() ? " on every synced device." : ".")); viewSettings(); }
       else { document.getElementById("reset").dataset.armed = "1"; document.getElementById("reset").textContent = "Press again to confirm"; }
     });
   }
@@ -411,8 +417,107 @@
     document.body.appendChild(n); setTimeout(function () { n.remove(); }, 2600);
   }
 
+
+  // ---------- sync across devices (optional) ----------
+  var Sync = (function () {
+    var KEY = "dpm101.sync.v1";
+    var cfg = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+    var timer = null, busy = false, lastError = "";
+    var hosted = /^https?:$/.test(location.protocol);
+    function persist() { localStorage.setItem(KEY, JSON.stringify(cfg)); }
+    function code() { return cfg.code || ""; }
+    function fmt(t) { return t ? new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "never"; }
+    function changed() {
+      if (!cfg.code) return;
+      cfg.pending = true; persist();
+      clearTimeout(timer); timer = setTimeout(function () { run(); }, 15000);
+    }
+    function api(method, path, body) {
+      return fetch("api/sync/" + path, { method: method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, keepalive: method === "PUT" })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Sync failed."); return j; }); });
+    }
+    function apply(remote) {
+      var before = JSON.stringify(state);
+      state = Object.assign(blank(), window.mergeProgress(state, remote || {}));
+      save(true);
+      return before !== JSON.stringify(state);
+    }
+    function run(force) {
+      if (!cfg.code || busy || !hosted || !navigator.onLine) { refreshStatus(); return Promise.resolve(); }
+      busy = true; refreshStatus("Syncing…");
+      return api("GET", cfg.code).then(function (res) {
+        var changedLocal = apply(res.state);
+        var needPush = cfg.pending || force || JSON.stringify(state) !== JSON.stringify(window.mergeProgress(res.state || {}, {}));
+        var p = needPush ? api("PUT", cfg.code, { state: state }).then(function (r2) { apply(r2.state); }) : Promise.resolve();
+        return p.then(function () {
+          cfg.pending = false; cfg.lastSync = Date.now(); lastError = ""; persist();
+          if (changedLocal && !/\/(quiz|sim)$/.test(location.hash)) route(true);
+        });
+      }).catch(function (e) { lastError = e.message || "Sync failed."; })
+        .then(function () { busy = false; refreshStatus(); });
+    }
+    function status() {
+      if (!cfg.code) return "";
+      if (!hosted) return "Sync works on the hosted site, not the single-file copy.";
+      if (lastError) return "Not synced: " + lastError;
+      if (!navigator.onLine) return "Offline. Changes will sync when you reconnect.";
+      return (cfg.pending ? "Changes waiting to sync. " : "") + "Last synced " + fmt(cfg.lastSync) + ".";
+    }
+    function refreshStatus(msg) { var el = document.getElementById("sync-status"); if (el) el.textContent = msg || status(); }
+    function card() {
+      if (!hosted) return "<div class='card'><h3 style='margin-top:0'>Sync across devices</h3><p class='muted'>Sync is available on the hosted site. This single-file copy saves progress on this device only.</p></div>";
+      var h = "<div class='card'><h3 style='margin-top:0'>Sync across devices</h3>";
+      if (cfg.code) {
+        h += "<p>Your sync code: <strong style='font-size:20px;letter-spacing:.06em'>" + esc(cfg.code) + "</strong></p>" +
+          "<p class='muted'>Enter this code on your other devices to share progress, scores and notes. Keep it private: anyone with the code can see and change your progress. Private modules stay on each device.</p>" +
+          "<p class='muted' id='sync-status'>" + esc(status()) + "</p>" +
+          "<div class='row'><button id='sync-now' class='primary'>Sync now</button><button id='sync-copy'>Copy code</button><button id='sync-off'>Turn off on this device</button></div>";
+      } else {
+        h += "<p class='muted'>Use one private code to keep your progress in step on your iPhone, iPad and computer. No account needed. Works offline and catches up when you reconnect.</p>" +
+          "<div class='row'><button id='sync-new' class='primary'>Create a sync code</button></div>" +
+          "<p style='margin:14px 0 6px'><strong>Already have a code?</strong> Enter it here:</p>" +
+          "<div class='row'><input type='text' id='sync-code' placeholder='XXXX-XXXX-XXXX' autocomplete='off' autocapitalize='characters' spellcheck='false' style='max-width:220px'><button id='sync-join'>Connect</button></div>" +
+          "<p class='muted' id='sync-status'></p>";
+      }
+      return h + "</div>";
+    }
+    function wire() {
+      function on(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener("click", function () { fn(el); }); }
+      on("sync-new", function (b) {
+        b.disabled = true; refreshStatus("Creating your code…");
+        fetch("api/sync/new", { method: "POST" }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not create a code."); return j; }); })
+          .then(function (j) { cfg = { code: j.code, pending: true }; persist(); return run(true); })
+          .then(function () { viewSettings(); })
+          .catch(function (e) { b.disabled = false; refreshStatus(e.message); });
+      });
+      on("sync-join", function () {
+        var raw = document.getElementById("sync-code").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (raw.length !== 12) return refreshStatus("Codes have 12 letters and numbers, like ABCD-EFGH-JKLM.");
+        var c = raw.slice(0, 4) + "-" + raw.slice(4, 8) + "-" + raw.slice(8);
+        refreshStatus("Connecting…");
+        api("GET", c).then(function () { cfg = { code: c, pending: true }; persist(); return run(true); })
+          .then(function () { alertBox("Connected. Progress from both devices is merged."); viewSettings(); })
+          .catch(function (e) { refreshStatus(e.message); });
+      });
+      on("sync-now", function () { run(true).then(function () { refreshStatus(); }); });
+      on("sync-copy", function () {
+        (navigator.clipboard ? navigator.clipboard.writeText(cfg.code) : Promise.reject()).then(function () { alertBox("Code copied."); }, function () { alertBox(cfg.code); });
+      });
+      on("sync-off", function (b) {
+        if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Press again to turn off"; return; }
+        cfg = {}; persist(); viewSettings();
+      });
+    }
+    window.addEventListener("online", function () { run(); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden" && cfg.pending) run();
+      if (document.visibilityState === "visible") run();
+    });
+    return { changed: changed, run: run, card: card, wire: wire, code: code };
+  })();
+
   // ---------- router ----------
-  function route() {
+  function route(fromSync) {
     var hash = location.hash.replace(/^#\/?/, "");
     var parts = hash.split("/");
     setNav(parts[0]);
@@ -420,11 +525,12 @@
     else if (parts[0] === "review") viewReview();
     else if (parts[0] === "settings") viewSettings();
     else viewHome();
-    if (!/\/(quiz|sim)$/.test(hash)) window.scrollTo(0, 0);
+    if (!fromSync && !/\/(quiz|sim)$/.test(hash)) window.scrollTo(0, 0);
   }
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", function () { route(); });
   route();
-  save();
+  save(true);
+  Sync.run();
 
   // ---------- offline ----------
   var os = document.getElementById("offline-status");
