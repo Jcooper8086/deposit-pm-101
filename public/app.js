@@ -431,6 +431,10 @@
   function net() { os.textContent = navigator.onLine ? "" : "Offline: everything still works."; }
   window.addEventListener("online", net); window.addEventListener("offline", net); net();
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); } // pick up a new course version right away
+    });
+    navigator.serviceWorker.register("sw.js").then(function (r) { r.update(); }).catch(function () {});
   }
 })();
