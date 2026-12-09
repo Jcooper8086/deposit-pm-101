@@ -1,0 +1,53 @@
+# Validation report (2026-12-09)
+
+## Structure (automated, tools/build_course.py)
+- 7 days, 61 knowledge-check questions, 22 simulation decisions. 0 errors. (Rerun after the Dec 9 customer-lens rebuild of Day 1 and the everyday-experience lessons in Day 5.)
+- Every question has exactly one correct answer and an explanation; every simulation option has feedback and every decision has one best option.
+- Every [Sn] citation in the text resolves to a listed source; every listed source is cited.
+- Forbidden terms: "front door" nowhere; "committee" absent from the private bank module ("Federal Open Market Committee" and "Senate Banking Committee" appear in the core as proper names).
+
+## Math (checked by hand)
+- Day 1 Q1: $14B x 2.50% = $350M; / $20B = 1.75%. Q3: $250K single + $300K joint (two owners) = $550K.
+- Day 2 contribution: 6,000 x 3.25% = 195; - 3 = 192; 360 txns x $0.24 = 86; 192 + 86 + 36 - 150 - 3 = 161. Payback: 161 + 129 + 103 = 393 vs $390 CAC. Beta: $500M x 0.50% = $2.5M. Q1: $400M x 0.40% = $1.6M.
+- Day 3 cannibalization: $120M x 3.50% = $4.2M; / 0.25% = $1.68B. CD: $210M x 0.90% = $1.89M; $90M x 0.40% = $0.36M. Q1: $100M x 3.50% = $3.5M.
+- Day 5 payback: $390 / $13.40 = 29 months; Q4 $390 / $13 = 30.
+- Day 6 ECR: $500K x 0.75% x 30/365 = $308.22; net $141.78; FTP value $500K x 3.50% x 30/365 = $1,438. Q1: $800K x 0.50% x 31/365 = $339.73.
+
+## Facts verified against primary or authoritative sources this session
+| Claim | Source checked |
+|---|---|
+| Q3 2026 industry NIM 3.39%, domestic deposits +0.9% QoQ | FDIC QBP release, Nov 24, 2026 |
+| Fed funds 3.75%-4.00% held Oct 28, 2026 (2 dissents for a hike) | federalreserve.gov FOMC statement |
+| FDIC national savings rate 0.39% (Nov 2026) | FRED series SNDR |
+| Reg Q repeal effective Jul 21, 2011 | federalreserve.gov press release Jul 14, 2011 |
+| Reg D six-transfer limit deleted Apr 24, 2020 | federalreserve.gov press release |
+| FDIC coverage incl. joint and trust ($1.25M cap) | fdic.gov insured deposits page |
+| Part 328 digital sign: effective Mar 2, 2026, compliance Apr 1, 2027 | DWT summary of the final rule; Federal Register Jan 29, 2026 |
+| Overdraft rule repealed via CRA (P.L. 119-10) | CRS IN12513 |
+| CFPB withdrew 67 guidance documents (May 2025) | SBA Office of Advocacy |
+| FDIC rescinded re-presentment NSF guidance (FIL-32-2023) in 2026 | fdic.gov |
+| Brokered deposit proposal withdrawn Mar 2025 | fdic.gov |
+| Reg II cap vacated by 8th Cir. Oct 26, 2026; not effective until mandate | Venable client alert |
+| Reg CC thresholds from Jul 1, 2025 ($275, $550, $6,725) | Phila. Fed Consumer Compliance Outlook |
+| Reg E liability, error resolution, opt-in | eCFR Part 1005 |
+| Reg DD change notice and CD maturity notice timing | eCFR 1030.5 |
+| Rate cap definition and who it applies to | eCFR 337.7 |
+| LCR outflow rates | eCFR 249.32 |
+| Deposit betas (NY Fed 2023; St. Louis Fed 2024) | Liberty Street Economics; St. Louis Fed |
+| Switching and primacy stats | J.D. Power 2026 (BusinessWire release); Curinos Mar 2025 |
+| SR 16-3 FTP guidance (applies to $250B+) | federalreserve.gov |
+| OCC Bulletin 2017-43 (reputation-risk references removed Mar 2025) | occ.gov |
+| Bank On standards 2025-2026 | CFE standards PDF |
+| 4.1% of households unbanked in 2025; 62% of banked households also use nonbank accounts; 96% positive views of banks | FDIC 2025 How America Banks release, Dec 3, 2026 |
+| Mobile app 44% most-used method; 95% rate digital good or better (ABA/Morning Consult, Oct 2026) | aba.com press release |
+| Zelle 2025: $1.2T, 4.2B transactions, ~100M active accounts Dec 2025 | zelle.com press release, Feb 11, 2026 |
+| FedNow 1,800+ institutions live | frbservices.org, Jul 15, 2026 |
+| NY AG sued Zelle operator Aug 2025 after CFPB dropped its suit Mar 2025 | ag.ny.gov; American Banker |
+| Unbanked and overdraft incidence by age and income; fraud incidence and payment methods | Federal Reserve SHED 2025, Banking section |
+
+## Open items
+- Two Day 1 segment figures are secondary: the J.D. Power mobile benchmark (via eMarketer) and the Gen Z/Millennial share of new checking openings (J.D. Power, as cited in project research). Labeled in the text.
+- Curinos figures marked "as cited in project research" (25% new money; 38% affluent) come from project research and should be checked against the Curinos originals before quoting externally.
+- fdic.gov national rates and SOD pages, the FFIEC CDR and the 2023 third-party guidance on federalregister.gov blocked automated fetch; the URLs are the agencies' standard addresses and should be clicked once by a person.
+- Reg II status can change quickly (mandate, rehearing, Sixth Circuit Linney's Pizza). Recheck before quoting.
+- The December 2026 FOMC meeting may change the rate context in Day 1.

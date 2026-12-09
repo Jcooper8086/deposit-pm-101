@@ -1,0 +1,6 @@
+{
+  "name": "deposit-pm-101",
+  "compatibility_date": "2026-12-01",
+  // Static site only: Cloudflare serves ./public. No Worker code and no data leaves the browser.
+  "assets": { "directory": "./public" }
+}

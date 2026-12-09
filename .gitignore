@@ -1,0 +1,6 @@
+# Private practice modules never go in this repo or the public site.
+content/module-*private*.md
+private/
+dist/
+node_modules/
+__pycache__/
