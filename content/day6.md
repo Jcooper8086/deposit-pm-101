@@ -1,7 +1,7 @@
 ---
 day: 6
 title: Business deposits and treasury management: operating accounts, analysis and sweeps
-minutes: 180
+minutes: 210
 ---
 
 # Day 6: Business deposits and treasury management: operating accounts, analysis and sweeps
@@ -15,6 +15,7 @@ By the end of today you should be able to:
 3. Describe the core treasury management services and why they anchor operating balances.
 4. Explain sweeps, reciprocal deposits and money market alternatives, and when each keeps balances on the balance sheet.
 5. Connect business lending to deposits and design an operating account bundle.
+6. Explain why business clients switch and what keeps them.
 
 ## Lesson 6.1: Business segments
 
@@ -25,9 +26,9 @@ By the end of today you should be able to:
 | **Commercial / middle market** | Roughly $25 million to $500 million+ | Full treasury, liquidity management, multiple entities | Analyzed checking, ECR, sweeps, reciprocal, escrow | Relationship manager plus treasury officer |
 | **Specialty** | Public funds, nonprofits, HOAs, property managers, law firms (IOLTA) | Collateral or insurance, sub-accounting, escrow | Specialty accounts, collateralized or reciprocal deposits | Specialized teams |
 
-Segment boundaries differ by bank. What matters is that the needs change from simple, low-cost access at the small end to liquidity management and payment efficiency at the large end.
+Segment boundaries differ by bank. As an industry reference, Coalition Greenwich defines small businesses as $1 million to $10 million in revenue and mid-sized companies as $10 million to $500 million; the business switching figures in Lesson 6.7 use those bands. [S4] What matters is that the needs change from simple, low-cost access at the small end to liquidity management and payment efficiency at the large end.
 
-**Small business owners bank personally where they bank their business** more often than not, which makes small business a household growth lever for consumer deposits too.
+**Small business owners often bank personally where they bank their business.** No public figure measures this, so treat it as an inference and validate it with owner household penetration in your own data. If it holds, small business is a household growth lever for consumer deposits too.
 
 ## Lesson 6.2: Account analysis and the earnings credit rate
 
@@ -39,14 +40,14 @@ Larger business clients pay for services through **account analysis**, a monthly
 - Earnings credit = investable balance x ECR x days in month / days in year.
 - Net fee due = service charges - earnings credit (if positive). Excess credit usually does not carry over or pay out.
 
-**Worked example.** A client keeps $500,000 in average collected balances. The ECR is 0.75%. The month has 30 days.
+**Worked example (illustrative rates; your bank's ECR and FTP curve apply).** A client keeps $500,000 in average collected balances. The ECR is 0.75%. The month has 30 days.
 - Earnings credit = $500,000 x 0.75% x 30 / 365 = **$308.22**.
 - Service charges for the month (ACH, wires, positive pay, remote deposit, account maintenance) = $450.00.
 - Net analysis fee = $450.00 - $308.22 = **$141.78**.
 
 **Why banks use ECR instead of paying interest.** The credit offsets fees rather than paying cash, it is not reported as interest income to the client, and it ties balances to services. Banks set ECRs at their discretion; many manage them like deposit rates, with their own betas.
 
-**The economics for the bank.** The bank's value from the balance is the FTP credit, not the ECR. At a 3.50% FTP credit, $500,000 is worth about $1,438 a month to the bank before costs, against $308 of earnings credit. The client's fee income plus the spread on balances make operating accounts among the most valuable relationships a bank has.
+**The economics for the bank.** The earnings credit is not free: it is fee revenue the bank gives up. The bank's value is the FTP credit on the balance plus service charges, minus the earnings credit given up. At a 3.50% FTP credit, $500,000 earns about $1,438 a month of funding value, so the bank's value is $1,438 + $450 - $308 = **$1,580 a month before cost to serve**. Each 25 basis points of ECR on $500,000 costs about $1,250 a year. Funding value plus fee income make operating accounts among the most valuable relationships a bank has.
 
 **Pro forma analysis.** When pitching a prospect, bankers build a pro forma analysis from the client's current analysis statement: same services and volumes, your prices and ECR. Product owns the price list, the ECR tiers and the rules for exception pricing on analysis.
 
@@ -71,12 +72,13 @@ Treasury services are why operating balances stay put. Once a business has its p
 
 ## Lesson 6.4: Sweeps, reciprocal deposits and off-balance-sheet balances
 
-Large business balances above FDIC limits have alternatives, and some take money off your balance sheet.
+Large business balances above FDIC limits have alternatives, and some take money off your balance sheet. When you propose network coverage, say which version: reciprocal (two-way) keeps the funding; one-way placement gives it away for a fee.
 
 | Option | Where the money sits | Bank's funding benefit | Client benefit |
 |---|---|---|---|
 | **Interest-bearing checking or MMDA** | On balance sheet | Full | Yield, insured up to $250,000 |
-| **Reciprocal deposits** (for example through a deposit placement network) | On balance sheet as reciprocal deposits | Full; excepted from brokered treatment up to the lesser of $5 billion or 20% of liabilities [S1] | Multi-million-dollar FDIC coverage through one bank |
+| **Reciprocal deposits (two-way)** (for example through a deposit placement network) | On balance sheet as reciprocal deposits | Full; excepted from brokered treatment up to the lesser of $5 billion or 20% of liabilities [S1] | Multi-million-dollar FDIC coverage through one bank |
+| **One-way placement** (the network's sell side) | Off balance sheet, at other network banks | None; the bank earns a fee | FDIC coverage at the network banks [S10] |
 | **Repurchase agreement (repo) sweep** | On balance sheet as a borrowing collateralized by securities | Funding, but collateral is tied up | Collateralized yield |
 | **Money market mutual fund sweep** | Off balance sheet | None (fee income only) | Market yield |
 | **Loan sweep** | Pays down the client's line of credit | Reduces loans, not a deposit | Lower interest cost |
@@ -87,7 +89,15 @@ Large business balances above FDIC limits have alternatives, and some take money
 
 ## Lesson 6.5: Lending and deposits
 
-**Business lending is a deposit lever.** Commercial and business banking credit agreements commonly expect the borrower to keep its operating account with the bank, and relationship pricing rewards balances. A business loan without the operating account is a weaker relationship and a weaker funding source.
+**Business lending is a deposit lever.** Banks link business credit to the operating account in two ways:
+- **A requirement**, for example autopay from business checking as a condition of a small business line (PNC posts this on its small business lines). [S11]
+- **An incentive**, for example a rate discount for business checking with autopay (F.N.B. posts 0.35% off). [S12]
+
+Larger commercial agreements may go further and expect the operating account itself (practitioner view; validate against your own loan documents). A business loan without the operating account is a weaker relationship and a weaker funding source.
+
+**Judge relationship pricing on incremental balances.** A discount paid to a borrower who would have brought the account anyway buys nothing. Measure how many borrowers already had the operating account (leakage) and compare against a control. A requirement risks borrowers walking away; an incentive risks paying for balances you already had.
+
+**The metric for the lending link.** Track operating deposits per $1 of business loans, and the share of borrowers with an operating account and at least one treasury service, read at 90, 180 and 365 days after closing. There is no public benchmark, so your own baseline comes first.
 
 **Consumer lending is different.** Mortgages and home equity loans rarely bring new deposits on their own; they retain and deepen existing households. Product teams should not count on consumer lending as an acquisition channel for deposits.
 
@@ -106,6 +116,27 @@ Measure the bundle on operating balances, treasury service adoption, and owner h
 - **Customer Due Diligence (CDD) and beneficial ownership.** Banks must identify and verify beneficial owners of legal entity customers at account opening under FinCEN's CDD rule. [S2] This is separate from the Corporate Transparency Act reporting to FinCEN, which FinCEN narrowed in 2025 to foreign reporting companies. [S3]
 - **Business accounts are not covered by Regulation E or Regulation DD**, which apply to consumer accounts. Business account agreements and the Uniform Commercial Code (Articles 3, 4 and 4A) govern checks and wires, which shifts fraud responsibility toward the client unless they use offered controls such as positive pay.
 - **Digital business account opening** is a common gap. Simple small business accounts should be openable online in minutes; documents for complex entities can follow.
+
+## Lesson 6.7: Why businesses move and why they stay
+
+Business clients switch more than many banks assume, and the reasons are mostly about people and credit, not price.
+
+| Finding | Figure | Source |
+|---|---|---|
+| How many switch | About 15% of small and mid-sized companies moved some or all of their business in the past 12 months, against a historical rate of about 10% | Coalition Greenwich, Aug 2024 [S5] |
+| The top reason for small businesses | Dissatisfaction with the relationship manager | Coalition Greenwich [S6] |
+| Credit decisions | About 20% of businesses that switched had been declined for a loan by their previous bank | Coalition Greenwich, Aug 2024 [S5] |
+| Banker satisfaction is slipping | Satisfaction with relationship managers fell 15 points, and 35 points for clients of two years or less, even as overall satisfaction rose | J.D. Power 2026 U.S. Small Business Banking Satisfaction Study [S7] |
+| The relationship decides the lender | 62% of large-bank and 61% of small-bank loan applicants chose their lender because of an existing relationship; only 32% of online-lender applicants did | Federal Reserve Small Business Credit Survey, 2026 report [S8] |
+| Safety moves balances in stress | In the week ending March 15, 2023, deposit growth at banks with $250 billion or more in assets beat smaller banks by about 3 percentage points | Caglio, Dlugosz and Rezende, using Federal Reserve FR 2644 data [S13] |
+
+**The model.** A trigger (a banker leaves, a loan is declined, a stress event, a service failure) starts the search. What keeps the client is the operating relationship: payments and payroll wired into the bank, a banker they trust, and credit that is there when they need it.
+
+**What a product leader does with this.**
+- Treat banker continuity as a product issue: a documented handoff when a relationship manager leaves, with the new banker meeting the client within weeks.
+- Watch declined and withdrawn loan applications from existing depositors, and what happens to their balances afterward.
+- Have a coverage answer (reciprocal deposits, collateral, sweeps) ready for uninsured balances before the next stress event.
+- Measure new clients most closely: the two-year-or-less group is where satisfaction fell most.
 
 ## Questions a deposit leader must answer
 
@@ -139,7 +170,7 @@ Which option keeps a large client's balances on the bank's balance sheet while e
 - [x] Reciprocal deposits through a deposit placement network
 - [ ] Loan sweep
 - [ ] Paying by commercial card
-> **Why:** Reciprocal deposits remain deposits at the bank and spread coverage across network banks.
+> **Why:** Reciprocal (two-way) deposits remain deposits at the bank and spread coverage across network banks. A one-way placement would extend coverage but move the money off the balance sheet.
 
 ### Q4
 Which treasury service is the best example of a fraud control that also anchors the operating relationship?
@@ -147,7 +178,7 @@ Which treasury service is the best example of a fraud control that also anchors 
 - [x] Positive pay
 - [ ] Lockbox
 - [ ] Merchant services
-> **Why:** Positive pay matches presented items to issued items; clients value it highly and it is set up around their operating account.
+> **Why:** Positive pay matches presented items to issued items and is set up around the operating account. It is a common reason to stay (an inference; validate with your own attach and attrition data).
 
 ### Q5
 Which statement best reflects the link between lending and deposits?
@@ -173,6 +204,22 @@ A money market mutual fund sweep has what effect on bank funding?
 - [ ] Doubles FDIC coverage
 > **Why:** The funds are invested in a mutual fund outside the bank; the bank may earn a fee but loses the funding.
 
+### Q8
+A client keeps $500,000 in collected balances, generates $450 of service charges in a 30-day month and receives a $308 earnings credit. The bank's FTP credit on the balance is worth $1,438 for the month. What is the bank's value before cost to serve?
+- [ ] $1,438
+- [ ] $1,888
+- [x] $1,580
+- [ ] $1,130
+> **Why:** FTP credit plus service charges minus the earnings credit given up: $1,438 + $450 - $308 = $1,580. The earnings credit is fee revenue the bank gives up, so it must be netted.
+
+### Q9
+A bank offers a 0.25% rate discount on small business lines for borrowers with business checking and autopay. Most borrowers who take it already had their checking with the bank. What is the main problem?
+- [ ] The discount violates Regulation DD.
+- [x] Leakage: the bank pays a discount for balances it already had, so the incremental deposits may not justify the cost.
+- [ ] Autopay increases fraud losses.
+- [ ] Business lines cannot be linked to deposits.
+> **Why:** Relationship pricing should be judged on incremental balances. Measure how many borrowers already had the account and compare with a control group.
+
 ## Simulation: Recapturing swept balances
 
 **Situation.** Over the past year your bank's business clients moved $600 million from operating accounts into an off-balance-sheet money market fund sweep, as fund yields far exceeded your business MMDA rate. Your loan-to-deposit ratio is 94% and your marginal funding (FHLB) costs 4.00%. Fund yields are now 3.70%.
@@ -189,7 +236,7 @@ What is your first analytical step?
 ### Decision 2
 What product approach do you propose to Treasury and Finance?
 - [x] An on-balance-sheet option (for example a tiered business MMDA or internal sweep to an interest-bearing account, with reciprocal coverage for large balances) priced below the 4.00% marginal cost, targeted at clients who swept, with relationship pricing for borrowers.
-  > Recaptures funding at less than wholesale cost while protecting relationships.
+  > Recaptures funding at less than wholesale cost while protecting relationships. For balances above $250,000, offer reciprocal coverage before rate: safety, not yield, drove many 2023 moves (45% of treasury organizations moved deposits to large banks, AFP 2024). [S9]
 - [ ] Match the fund yield exactly for all business balances.
   > Pays the highest rate to balances that were not at risk.
 - [ ] Ask bankers to persuade clients without a better product.
@@ -202,6 +249,15 @@ How do you execute and measure?
 - [ ] Send a mass email and wait.
   > Low response and no targeting.
 
+### Decision 4
+Six months in, the relationship manager who covers 40 of the recaptured clients leaves for a competitor. What do you do first?
+- [x] Assign a named successor within days, have the successor and a treasury officer meet the largest clients within weeks, and watch those clients' balances weekly.
+  > Relationship manager dissatisfaction is the top reason small businesses switch, and new clients are the most exposed. A fast, visible handoff protects the balances you just won back.
+- [ ] Raise the rate on those clients' balances to keep them.
+  > Pays for a problem rate did not cause, and teaches clients that a banker's exit means a better rate.
+- [ ] Wait to see whether any clients follow the banker.
+  > By the time balances move, the decision is made.
+
 ### Debrief
 Business deposit recapture is a product, analytics and sales execution problem in one. The decision to pay up for balances sits with Treasury and Finance; product brings the segmentation, the on-balance-sheet option, and the execution plan.
 
@@ -210,3 +266,13 @@ Business deposit recapture is a product, analytics and sales execution problem i
 - [S1] 12 CFR 337.6, brokered deposits and reciprocal deposit exception. https://www.ecfr.gov/current/title-12/chapter-III/subchapter-B/part-337/section-337.6
 - [S2] 31 CFR 1010.230, beneficial ownership requirements for legal entity customers (FinCEN CDD rule). https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-B/section-1010.230
 - [S3] FinCEN, "FinCEN Removes Beneficial Ownership Reporting Requirements for U.S. Companies and U.S. Persons, Sets New Deadlines for Foreign Companies," Mar 21, 2025. https://www.fincen.gov/news/news-releases/fincen-removes-beneficial-ownership-reporting-requirements-us-companies-and-us
+- [S4] Coalition Greenwich, Market Pulse on deposits and switching providers (842 firms, March 2023), segment definitions. https://www.greenwich.com/commercial-banking/greenwich-market-pulse-deposits-switching-providers-credits-artificial
+- [S5] Coalition Greenwich, "More Small Businesses and Mid-Size Companies in the U.S. Consider Switching Banks," Aug 2024. https://www.greenwich.com/press-release/more-small-businesses-and-mid-size-companies-us-consider-switching-banks
+- [S6] Coalition Greenwich, "Bank Switching on the Rise Again." https://www.greenwich.com/commercial-banking/bank-switching-rise-again
+- [S7] J.D. Power, 2026 U.S. Small Business Banking Satisfaction Study (6,974 respondents). https://www.jdpower.com/business/press-releases/2026-u-s-small-business-banking-satisfaction-study/
+- [S8] Federal Reserve Banks, Small Business Credit Survey, 2026 Report on Employer Firms. https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-employer-firms
+- [S9] Association for Financial Professionals, "Survey: 45% of Organizations Moved Deposits to Large Banks," 2024 (239 organizations). https://www.financialprofessionals.org/about/learn-more/press-releases/Details/survey-45-of-organizations-moved-deposits-to-large-banks-proactively-adapting-to-challenging-environment
+- [S10] IntraFi, "One-Way Sell: Move Off Balance Sheet" (ICS and CDARS one-way sell; fee income; coverage at network banks), read Dec 9, 2026. https://www.intrafi.com/sell-excess-funds
+- [S11] PNC, small business line of credit comparison (autopay from business checking required). https://pnc.com/en/small-business/borrowing/business-lines-of-credit/loc-comparison.html
+- [S12] F.N.B. Corporation, small business solutions (0.35% discount with business checking and autopay). https://fnb-online.com/business/checking-savings/business-checking/small-business-solutions
+- [S13] Caglio, Dlugosz and Rezende, "Flight to Safety in the Regional Bank Stress of 2023," Federal Reserve FR 2644 weekly data. https://www.law.nyu.edu/sites/default/files/CDR%20deposits.pdf

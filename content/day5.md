@@ -1,7 +1,7 @@
 ---
 day: 5
 title: The customer journey: everyday experience, acquisition, onboarding, primacy and retention
-minutes: 240
+minutes: 270
 ---
 
 # Day 5: The customer journey: everyday experience, acquisition, onboarding, primacy and retention
@@ -17,6 +17,7 @@ By the end of today you should be able to:
 5. Build a first-90-days onboarding program that converts new accounts into primary relationships.
 6. Define primacy and household growth metrics that leadership can manage to.
 7. Explain how customers switch today and where retention efforts pay off.
+8. Explain how banks win the paycheck, and judge a workplace banking program against a return bar.
 
 ## Lesson 5.1: How customers switch today
 
@@ -24,12 +25,17 @@ The evidence points to quiet, gradual switching rather than dramatic account clo
 
 | Finding | Figure | Source |
 |---|---|---|
-| Full primary-bank switching is low and steady | About 6.6% of adults a year, roughly 20 million people, consistent with a 6% to 7% trend | Curinos 10th U.S. Shopper Survey, Mar 2025 [S1] |
+| Full primary-bank switching is low and steady | About 6.6% of adults a year, roughly 20 million people, consistent with a 6% to 7% trend | Curinos 10th U.S. Shopper Survey (2024 data, top 70+ markets), Mar 2025 [S1] |
 | Money moves without accounts closing | 20% of customers moved money away from their primary bank in the prior 3 months, up from 17% | J.D. Power 2026 U.S. Retail Banking Satisfaction Study [S2] |
 | The most valuable customers move the most | Affluent/mass affluent 25%, under 40 23%, financially healthy 24% moved money | J.D. Power 2026 [S2] |
 | Customers spread their money | The average customer holds three deposit accounts at different institutions | J.D. Power 2026 [S2] |
 | Primary account share of wallet | Consumers allocate about 57% of their deposits to their primary checking account | Curinos, Mar 2025 [S1] |
-| Where switchers go | Digital players capture 58% of primary-bank switchers each year; about 30% of switchers will not choose a primary bank without a physical presence | Curinos, Mar 2025 [S1] |
+| Where switchers go | Digital players capture 58% of primary-bank switchers each year; about 30% of switchers will not choose a primary bank without a physical presence | Curinos, Mar 2025 [S1]. Large-metro evidence: in smaller markets, check local deposit share data before assuming the competitor is digital |
+| Where the account is opened matters | About 75% of branch-acquired relationships remain after 12 months, against 41% of digitally acquired ones | Curinos Digital Benchmarking, May 2026 [S11] |
+| Most new accounts are not primary | 47% of new checking accounts in Q3 2026 were secondary; 27% replaced a primary account | J.D. Power Signals, Q3 2026, as reported by eMarketer (secondhand) [S12] |
+| Life events trigger switching | Among people who had the event: changed jobs, 24% to 37% switched primary bank by generation; married, 32% of Millennials; became a parent, 25% to 30% | Rivel Banking Research, "Banking on Life," Apr 2025 (sample not stated; medium-low confidence) [S13] |
+
+Older studies are sometimes quoted on how people shop for a bank (Pew 2014 on overdraft-driven closures, AOL and Oliver Wyman 2014 on time spent shopping, RAND Journal of Economics 2017 on banks considered). If you use them, give the year; they describe behavior before mobile-first banking.
 
 **The implication.** Most deposit loss happens inside open accounts. By the time a primary account closes, the balances have usually already gone. A deposit leader manages balance retention and primacy, not just account counts.
 
@@ -131,7 +137,11 @@ Fraud and disputes are the moments that most test trust. In the Federal Reserve'
 4. **Disclose properly**: Regulation DD requires bonus ads to state the APY (if interest-bearing), time requirements, minimum balance and when the bonus is paid. [S3]
 5. **Measure cohort economics**: compare acquired cohorts on 6- and 12-month balances, direct deposit retention and attrition against non-bonus cohorts.
 
-**Payback formula.** Payback months = customer acquisition cost / monthly contribution of the account. A $390 CAC with $13.40 a month of contribution ($161 a year, Day 2) pays back in about 29 months, if the account stays. Retention after month seven is what decides whether the bonus works.
+**Payback formula.** Payback months = customer acquisition cost / monthly contribution of the account. A $390 CAC with $13.40 a month of contribution ($161 a year, Day 2) pays back in about 29 months, **if every account stays and every dollar is new**. That is the best case.
+
+**Payback with retention.** Run it again with the accounts you actually keep. If 45% of a cohort is gone by month nine (as in this day's simulation), the surviving 55% must carry the whole $390 per opened account: about $709 of acquisition cost per retained account, or roughly 53 months at $13.40, and longer still because promotions bring in only part new money (about 25% in Curinos research, as cited in project research). Retention after month seven is what decides whether the bonus works.
+
+**A second decision rule.** Many banks also test spend against a return bar, for example **$2 of contribution back for every $1 spent** over a set horizon. Payback tells you when; the return bar tells you whether it was worth doing. Show both.
 
 ## Lesson 5.7: Onboarding: the first 90 days
 
@@ -159,7 +169,7 @@ The first 90 days decide whether a new account becomes primary. The usual milest
 - A minimum number of debit or bill-pay transactions a month, **or**
 - A balance threshold.
 
-Define it once, write it down, and measure it the same way every month.
+Define it once, write it down, and measure it the same way every month. One example threshold: recurring direct deposit plus 10 or more debit or bill-pay transactions in 30 days.
 
 **Household growth metrics leadership can manage to:**
 
@@ -173,16 +183,47 @@ Define it once, write it down, and measure it the same way every month.
 | Balance attrition | Balances lost from closed and shrinking accounts | The silent loss |
 | Account attrition | Closed accounts divided by average open accounts | Lagging indicator |
 
-**Segments behave differently.** Use the segment map from Day 1 (Lessons 1.5 and 1.6): students and young adults, digital-first workers, families, mass affluent, retirees, the unbanked and underbanked, and small business owners (who often bank personally where they bank their business). Each needs a different reason to make the bank primary, a different onboarding path and different retention signals. Report primacy, activation and attrition by segment, not just in total.
+**Segments behave differently.** Use the segment map from Day 1 (Lessons 1.5 and 1.6): students and young adults, digital-first workers, families, mass affluent, retirees, the unbanked and underbanked, and small business owners (who often bank personally where they bank their business; an inference worth validating in your own data). Each needs a different reason to make the bank primary, a different onboarding path and different retention signals. Report primacy, activation and attrition by segment, not just in total.
 
 ## Lesson 5.9: Retention plays that work
 
 - **Protect direct deposit**: monitor and reach out when it stops.
 - **Maturity conversations** for CDs 30 days before maturity.
 - **Balance-drop outreach** for high-value households.
-- **Fix the service failures that trigger moves**: J.D. Power ranks trust first among satisfaction drivers, and problem resolution scores at midsize banks fell 27 points to 548 in its 2026 study while national banks rose to 587. [S2]
+- **Fix the service failures that trigger moves**: J.D. Power ranks trust first among satisfaction drivers, and problem resolution scores at midsize banks fell 27 points to 548 in its 2026 study (vs 2024) while national banks rose to 587. [S2]
 - **Relationship pricing** that rewards households for keeping more with you.
 - **Exit interviews and closure-reason data** turned into a monthly action list.
+
+## Lesson 5.10: Winning the paycheck
+
+Direct deposit is the strongest single signal of primacy, but the job has changed. 92.7% of workers are already paid by direct deposit (PayrollOrg, 2025). [S14] So the task is not starting a paycheck; it is **switching** one, or winning the larger share of a split paycheck. And many new accounts never become primary: 47% of new checking accounts in Q3 2026 were secondary (Lesson 5.1). Measure primary households at 6 and 12 months, not direct deposit setups.
+
+**How banks try to win it:**
+
+| Method | What the evidence says |
+|---|---|
+| Fee waivers tied to direct deposit | Common and cheap; the waiver is the reward for the behavior that creates value |
+| Cash bonuses | One national campaign spent $412 per new account and the accounts averaged a $137 balance; 40% of new accounts were never activated (Pinwheel and Digital Banking Report, a vendor-sponsored study, Mar 2024) [S15] |
+| Switch tools | Digital tools that move direct deposit inside the app. At one large bank, 19% of applicants who used the tool completed a switch [S16] |
+| Early pay | Getting paid up to two days early is now table stakes, not a differentiator |
+| Referral bonuses tied to direct deposit | Pay for the behavior, not the referral |
+| Relationship tiers | Some banks grant a higher tier or benefits for employer direct deposit |
+| Workplace programs | Benefits for an employer's staff; see below |
+| Mandates | Federal benefit payments moved to electronic delivery between 2011 and 2013, which pushed millions into accounts and prepaid cards [S17] |
+
+**Workplace banking mechanics.** The program is free to the employer and sold to HR as a benefit. Employees typically get loan discounts, fee waivers and a named banker rather than cash. It runs on an employer code, a place in new-hire onboarding, a switch tool, and credit split between the business relationship manager and the retail banker. The best programs key the main benefit to direct deposit from that employer.
+
+**The evidence is thin.** No bank publishes results, peers frame these programs as financial wellness, and participation in employer financial benefits runs at about a third (BofA Merrill, 2018, as cited in project research). Fintechs now sit inside payroll onboarding itself (earned wage access, workplace accounts), which is the competitive threat.
+
+**Test it against a return bar (illustrative).** A 500-person employer program costs about $2,500 a year in banker time and materials. Suppose 5% of employees open (25 accounts), 60% of those move direct deposit (15), 60% of those are still primary at 12 months (9), and a quarter of those would have come anyway (leaving about 6.75 incremental primary households). Value per household = balance x 2.0% deposit value + about $50 a year of fees, over five years, gross before cost to serve:
+
+| Balance per household | Value over 5 years | Value of 6.75 households | Return on $2,500 |
+|---|---|---|---|
+| $5,000 | $750 | $5,063 | 2.0 to 1 |
+| $12,500 | $1,500 | $10,125 | 4.1 to 1 |
+| $27,500 | $3,000 | $20,250 | 8.1 to 1 |
+
+Add a $200 bonus for each of the 15 who move direct deposit and the cost rises to $5,500: the $5,000-balance case falls to about 0.9 to 1. The outcome turns on **balance per household** as much as on participation, so read balances at six months before scaling.
 
 ## Questions a deposit leader must answer
 
@@ -285,6 +326,14 @@ Which is the best measure of digital engagement?
 - [ ] Number of features in the app
 > **Why:** Enrollment without use is not engagement. Active use predicts primacy and retention.
 
+### Q12
+Why is "direct deposit set up" a weak success measure for a paycheck-acquisition program today?
+- [ ] Direct deposit no longer predicts primacy.
+- [x] Most workers already have direct deposit and many new accounts are secondary, so a setup can be a small split of the paycheck; primary households and balances at 6 and 12 months show whether the bank actually won.
+- [ ] Regulation E prohibits counting it.
+- [ ] Direct deposit setups cannot be measured.
+> **Why:** With 92.7% of workers already on direct deposit and 47% of new checking accounts secondary, the question is whether the bank became primary, which shows up in balances and behavior over time.
+
 ## Simulation: The bonus that looked great
 
 **Situation.** Last year your bank ran a $400 checking bonus requiring $1,000 of direct deposits within 60 days. It opened 12,000 accounts, double the target. Marketing calls it the best campaign in years. You pull the 12-month cohort data: 45% of accounts closed or went dormant by month nine; median balance of the survivors is $1,800; 30% of "direct deposits" were one-time transfers from another bank.
@@ -338,3 +387,10 @@ Acquisition success is measured at 12 months, not at account opening. Pay for th
 - [S8] 12 CFR Part 1005 (Regulation E), including 1005.4 (electronic delivery under the E-SIGN Act), 1005.9 (periodic statements) and 1005.11 (error resolution). https://www.ecfr.gov/current/title-12/chapter-X/part-1005
 - [S9] Federal Reserve, Economic Well-Being of U.S. Households in 2025 (SHED), Banking section, May 2026. https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-banking.htm
 - [S10] New York Attorney General, "Attorney General James Sues Company Behind Zelle for Enabling Widespread Fraud," Aug 2025 (filed after the CFPB dropped its own suit in March 2025). https://ag.ny.gov/press-release/2025/attorney-general-james-sues-company-behind-zelle-enabling-widespread-fraud
+- [S11] Curinos, "The Digital Conundrum: High Customer Preference, Lower Quality" (Olivia Hamel, May 6, 2026), Curinos Digital Benchmarking. https://curinos.com/our-insights/according-to-the-data-digital-conundrum-customer-preference-lower-quality/
+- [S12] J.D. Power Signals Intelligence, Q3 2026, as reported by eMarketer and cited in project switching research (secondhand; the original is not public, and the eMarketer article could not be re-read for this figure). Treat as medium confidence. https://www.jdpower.com/business/financial-services
+- [S13] Rivel Banking Research, "Banking on Life," national semiannual survey, Apr 2025, as cited in project switching research (sample not stated). Related coverage: ABA Banking Journal, Nov 2026. https://bankingjournal.aba.com/2026/11/survey-guiding-account-holders-through-life-events-boosts-bank-loyalty/
+- [S14] Nacha, "Survey: Direct Deposit Leads the Way on Payday" (PayrollOrg, Getting Paid in America 2025), Sept 22, 2025. https://www.nacha.org/news/survey-direct-deposit-leads-way-payday
+- [S15] Pinwheel and Digital Banking Report, "Power of Primacy" (vendor-sponsored; 200 bank and credit union executives), PR Newswire, Mar 15, 2024. https://prnewswire.com/news-releases/pinwheels-power-of-primacy-report-finds-banks-fail-to-achieve-account-primacy-by-wasting-resources-on-account-opening-incentives-302090469.html
+- [S16] eMarketer, on Truist's direct deposit switching tool. https://www.emarketer.com/content/truist-direct-deposit-switching-instant-loyalty
+- [S17] NPR, "Get a Social Security Check? Treasury Says It's Time to Go Electronic," Feb 19, 2013. https://www.npr.org/2013/02/19/171915901/get-a-social-security-check-treasury-says-its-time-to-go-electronic

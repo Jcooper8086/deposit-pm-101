@@ -59,7 +59,7 @@ A scorecard should fit on one page and tell leadership whether the product is gr
 
 **Discipline.**
 - Use each bank's own website or documents, not aggregators, and record the date, URL, tier and eligibility rules.
-- If a page cannot be read or confirmed, mark it as unverified and check again; never record "no offer" without checking the bank's primary checking page.
+- If a page cannot be read or confirmed, mark it as unverified and check again, and ask someone who can open it (for example a colleague in that market) before publishing; never record "no offer" without checking the bank's primary checking page.
 - Compare like for like (same balance, same customer profile).
 - Turn observations into a "so what": what it means for our customers, economics and response.
 

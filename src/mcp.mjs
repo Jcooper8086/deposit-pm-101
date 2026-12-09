@@ -37,6 +37,10 @@ const TOOLS = [
     description: "Save a question the learner asked here in Claude, with your answer, into the app. day and lesson are optional (lesson like \"4.2\").",
     inputSchema: { type: "object", properties: { question: { type: "string" }, answer: { type: "string" }, day: { type: "string" }, lesson: { type: "string" } }, required: ["question"], additionalProperties: false },
     annotations: { readOnlyHint: false, destructiveHint: false } },
+  { name: "get_all_qa", title: "Export all questions and answers",
+    description: "Full text of every saved question, answer and feedback item, grouped by day and lesson in course order, as Markdown. Use it to rebuild a reference document of the learner's Q&A.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true } },
   { name: "get_my_progress", title: "Get my course progress",
     description: "Summarize the learner's progress: lessons read, quiz scores, simulations finished and open questions, by day.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
@@ -134,6 +138,21 @@ async function dispatch(m, getCourse, code, store) {
       return "id: " + q.id + "\nkind: " + (q.kind || "question") + "\nlesson: " + (d ? "Day " + d.id + (l ? ", " + l.title + " (get_lesson day " + d.id + ", lesson " + q.lesson + ")" : "") : "general") +
         "\nasked: " + new Date(q.askedAt || 0).toISOString().slice(0, 10) + "\nquestion: " + q.q + (q.a ? "\nanswer: " + q.a : "");
     }).join("\n\n")));
+  }
+  if (name === "get_all_qa") {
+    if (!live.length) return rpcResult(m.id, text("No questions saved yet."));
+    const key = q => { const d = q.day ? c.days.findIndex(x => String(x.id) === String(q.day)) : -1; return [d < 0 ? 999 : d, q.lesson === null || q.lesson === undefined ? 999 : q.lesson, q.askedAt || 0]; };
+    const rows = live.slice().sort((x, y) => { const a1 = key(x), b1 = key(y); return a1[0] - b1[0] || a1[1] - b1[1] || a1[2] - b1[2]; });
+    const out = []; let lastDay = null, lastLesson = null;
+    for (const q of rows) {
+      const d = q.day ? dayOf(c, q.day) : null, l = d && q.lesson !== null && q.lesson !== undefined ? (d.lessons || [])[q.lesson] : null;
+      const dh = d ? "## Day " + d.id + ": " + d.title : "## General questions and course feedback";
+      if (dh !== lastDay) { out.push(dh); lastDay = dh; lastLesson = null; }
+      const lh = l ? "### " + l.title : (d ? "### Day " + d.id + " general" : null);
+      if (lh && lh !== lastLesson) { out.push(lh); lastLesson = lh; }
+      out.push("**" + (q.kind === "feedback" ? "Feedback" : "Q") + " (" + new Date(q.askedAt || 0).toISOString().slice(0, 10) + ", id " + q.id + "):** " + q.q + "\n\n" + (q.a ? "**A:** " + q.a : (q.kind === "feedback" ? "" : "_Not answered yet._")));
+    }
+    return rpcResult(m.id, text(out.join("\n\n")));
   }
   if (name === "get_my_progress") {
     const lines = c.days.map(d => {

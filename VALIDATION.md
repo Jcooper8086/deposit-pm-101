@@ -1,7 +1,7 @@
 # Validation report (2026-12-09)
 
 ## Structure (automated, tools/build_course.py)
-- 7 days, 61 knowledge-check questions, 22 simulation decisions. 0 errors. (Rerun after the Dec 9 customer-lens rebuild of Day 1 and the everyday-experience lessons in Day 5.)
+- 7 days, 64 knowledge-check questions, 23 simulation decisions. 0 errors. (Rerun Dec 9 evening after the team review fixes below.)
 - Every question has exactly one correct answer and an explanation; every simulation option has feedback and every decision has one best option.
 - Every [Sn] citation in the text resolves to a listed source; every listed source is cited.
 - Forbidden terms: "front door" nowhere; "committee" absent from the private bank module ("Federal Open Market Committee" and "Senate Banking Committee" appear in the core as proper names).
@@ -44,6 +44,18 @@
 | FedNow 1,800+ institutions live | frbservices.org, Jul 15, 2026 |
 | NY AG sued Zelle operator Aug 2025 after CFPB dropped its suit Mar 2025 | ag.ny.gov; American Banker |
 | Unbanked and overdraft incidence by age and income; fraud incidence and payment methods | Federal Reserve SHED 2025, Banking section |
+
+## Team review update (Dec 9 evening)
+Source: reviews/synthesis.md (Product Office, from the Consumer PM, Business PM, Credit PM and Competitive Intel reviews). Items 1 to 11 changed the public course; items 12 to 18 changed only the private practice module, which stays out of this repo.
+- Day 1: loan to deposit ratio read together with wholesale borrowings; new "what worth more means" example (4.00% vs 0.25%; $10M saves about $375,000); student figure corrected to 67% of new primary checking accounts, with 28% going to online banks and fintechs (J.D. Power 2026 via eMarketer and The Financial Brand). The earlier "three quarters" wording was wrong. The 58% digital share is scoped to the top 70+ markets; small business row labeled an inference.
+- Day 2: worked rates labeled illustrative; your bank's FTP curve applies.
+- Day 3: Lesson 3.3 example re-run at 3.75% FTP (negative 0.25% spread, so it never pays back), old $1.68B math kept as the contrast; relationship rates split into primacy vs borrower retention; simulation labeled illustrative.
+- Day 5: retention rows (Curinos branch 75% vs digital 41%; J.D. Power 47% secondary, labeled secondhand and medium confidence; Rivel life events); payback with retention (about $709 per retained account, about 53 months) plus the $2 back per $1 test; primacy threshold example; new Lesson 5.10 "Winning the paycheck" (illustrative ratios 2.0, 4.1, 8.1 to 1; a $200 bonus drops the first case to 0.9 to 1) and Q12.
+- Day 6: Greenwich relationship bands; ECR netting ($1,438 + $450 - $308 = $1,580; 25 bps on $500,000 = $1,250 a year); reciprocal (two way) and one way placement rows, one way confirmed on intrafi.com; requirement vs incentive (PNC, F.N.B.) with leakage and a 90/180/365 day measure; new Lesson 6.7 on why businesses move and stay; Q8, Q9 and Decision 4.
+- Day 7: unreadable page rule adds "ask someone who can open it".
+- Curinos hedges removed on 6.6%, 57%, 58% and 30% only; kept on 25% new money and 38% affluent until Competitive Intel grades them on Dec 14.
+- New lessons and decisions were appended, so saved progress on every device stays valid. Day 5 now 270 minutes, Day 6 210.
+- Connector: new get_all_qa tool exports every question and answer, grouped by day and lesson.
 
 ## Open items
 - Two Day 1 segment figures are secondary: the J.D. Power mobile benchmark (via eMarketer) and the Gen Z/Millennial share of new checking openings (J.D. Power, as cited in project research). Labeled in the text.

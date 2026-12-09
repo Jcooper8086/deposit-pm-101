@@ -33,7 +33,7 @@ Most banks set rates through a regular rate-setting forum chaired by Treasury or
 |---|---|---|---|
 | **Standard (board) rate** | Posted rate for all customers | Base pricing for stable balances | Too high reprices the whole base |
 | **Tiered rates** | Higher rates for higher balance bands | Reward larger balances without overpaying small ones | Tier cliffs cause gaming; complexity |
-| **Relationship rates** | Higher rates for customers with checking, direct deposit or a loan | Drive primacy; target households, not hot money | Eligibility rules must be clear and system-supported |
+| **Relationship rates** | Higher rates for customers with checking, direct deposit or a loan | Drive primacy (checking, direct deposit); reward and retain existing borrowers (loan); target households, not hot money | Eligibility rules must be clear and system-supported |
 | **Promotional or "special" rates** | Time-limited or new-money-only rates, often on CDs or MMDA | Targeted funding needs; acquisition | Cannibalization; attrition at promo end |
 | **Odd-term CD specials** | Non-standard terms (for example 7 or 13 months) at a premium | Gather term money without repricing standard terms | Concentrated maturities; renewal cliff |
 | **Exception pricing** | Banker-requested rate above the board rate for a specific customer | Retain or win large relationships | Leakage without controls; fairness concerns |
@@ -46,13 +46,13 @@ Most banks set rates through a regular rate-setting forum chaired by Treasury or
 
 Cannibalization is the cost of existing balances moving into a higher-rate product. It is the most common way a successful-looking promotion loses money.
 
-**Worked example.** You plan a high-yield savings product at 4.00%. Your existing savings book is $800 million at 0.50%. Your FTP credit for new savings money is 4.25%.
+**Worked example.** You plan a high-yield savings product at 4.00%. Your existing savings book is $800 million at 0.50%. Your FTP credit for new savings money is 3.75%, below the 4.00% the bank would pay for wholesale funding (illustrative rates; your bank's FTP curve applies).
 
 - If 15% of existing savings ($120 million) migrates, the extra cost is $120 million x (4.00% - 0.50%) = **$4.2 million a year**.
-- Each dollar of truly new money at 4.00% earns a spread of 0.25% against FTP.
-- To offset $4.2 million, you need $4.2 million / 0.25% = **$1.68 billion of new money**.
+- Each dollar of truly new money at 4.00% earns a spread of 3.75% - 4.00% = **negative 0.25%** against FTP. New money loses money too.
+- So no amount of new money offsets the $4.2 million. The more the product sells, the more it loses.
 
-That is a product that cannot pay back. The fixes:
+That is a product that cannot pay back at any volume. If your FTP credit for the new money were above the rate (say 4.25%), each new dollar would earn 0.25% and you would still need $4.2 million / 0.25% = $1.68 billion of new money to break even. The fixes:
 - **New-money-only eligibility** (balances above a baseline date's balance), enforced in the system.
 - **Target segments** without existing savings at your bank (for example new-to-bank direct-deposit households).
 - **Different product and channel** (an online-only product with a different name, terms and service model) to reduce migration.
@@ -170,7 +170,7 @@ Which statement about affluent customers and rate is best supported by research?
 
 ## Simulation: The competitor special
 
-**Situation.** A large competitor launches a 4.25% 9-month CD and a 3.75% money market rate for new money above $25,000 across your two biggest metro markets. Your branches report customers asking about it. Your standard 12-month CD is 3.60% and your top money market tier pays 3.00%. Your marginal cost of funds (FHLB 12-month) is 4.00%. Your loan-to-deposit ratio is 92%.
+**Situation (illustrative rates).** A large competitor launches a 4.25% 9-month CD and a 3.75% money market rate for new money above $25,000 across your two biggest metro markets. Your branches report customers asking about it. Your standard 12-month CD is 3.60% and your top money market tier pays 3.00%. Your marginal cost of funds (FHLB 12-month) is 4.00%. Your loan-to-deposit ratio is 92%.
 
 ### Decision 1
 What is your first move?

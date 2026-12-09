@@ -31,7 +31,7 @@ A deposit earns nothing on its own. It is worth what the bank can do with the mo
 | Net fees | Monthly fees net of waivers, overdraft/NSF, service fees | Product |
 | Interchange | Debit card income, driven by transactions per account and whether the bank is a regulated issuer | Product / Payments |
 
-**Worked example: a consumer checking account (illustrative numbers).**
+**Worked example: a consumer checking account (illustrative numbers).** Illustrative rates; your bank's FTP curve applies.
 
 | Item | Assumption | Annual value |
 |---|---|---|
@@ -73,7 +73,7 @@ FTP is the internal pricing system that moves interest rate and liquidity risk f
 - **Betas lag.** Deposit rates follow market rates with a delay, and the lag differs going up and coming down. Banks often reprice slowly on the way up and quickly on the way down, but competition and customer awareness have narrowed that advantage.
 - **Betas differ by bank.** Banks with high loan-to-deposit ratios, more rate-sensitive customers, or more uninsured and commercial balances run higher betas.
 
-**Worked example: a rate cut.** You have $500 million in a money market product paying 3.00%. The Fed cuts 100 basis points. If you hold a 50% beta, you cut to 2.50%.
+**Worked example: a rate cut (illustrative rates).** You have $500 million in a money market product paying 3.00%. The Fed cuts 100 basis points. If you hold a 50% beta, you cut to 2.50%.
 - Interest expense saved: $500 million x 0.50% = **$2.5 million a year**.
 - If you hold a 30% beta instead (cut to 2.70%), you save $1.5 million, a $1.0 million difference.
 - The risk: cut too far, too fast, and rate-sensitive balances leave. The product manager's job is to know which balances are rate-sensitive (and segment pricing so you don't cut loyal low-balance customers the same way as large rate shoppers).
