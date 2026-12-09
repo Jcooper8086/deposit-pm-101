@@ -31,7 +31,7 @@ for f in ["index.html", "styles.css", "app.js"]:
 # 3. icons
 svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f4e46"/><text x="32" y="44" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#fff">D</text></svg>'
 (pub / "icon.svg").write_text(svg)
-for size in (192, 512):
+for size in (180, 192, 512):
     im = Image.new("RGB", (size, size), "#1f4e46"); d = ImageDraw.Draw(im)
     try: font = ImageFont.truetype("DejaVuSans-Bold.ttf", int(size * 0.58))
     except Exception: font = ImageFont.load_default()
@@ -51,7 +51,7 @@ manifest = {"name": "Deposit Product Management 101", "short_name": "Deposit PM 
 html = (src / "index.html").read_text()
 html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', "")
 html = html.replace('<link rel="icon" href="icon.svg" type="image/svg+xml">', '<link rel="icon" href="data:image/svg+xml,' + svg.replace('"', "'").replace("#", "%23") + '">')
-html = html.replace('<link rel="apple-touch-icon" href="icon-192.png">\n', "")
+html = html.replace('<link rel="apple-touch-icon" href="icon-180.png">\n', "")
 html = html.replace('<link rel="stylesheet" href="styles.css">', "<style>\n" + (src / "styles.css").read_text() + "</style>")
 html = html.replace('<script src="course-data.js"></script>', "<script>\n" + data_js + "</script>")
 html = html.replace('<script src="app.js"></script>', "<script>\n" + (src / "app.js").read_text() + "</script>")

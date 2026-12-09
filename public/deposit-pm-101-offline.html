@@ -7,6 +7,10 @@
 <meta name="description" content="A seven-day course to fluency in deposit product management, with knowledge checks, simulations and progress tracking. Works offline.">
 <meta name="theme-color" content="#1f4e46">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f4e46'/><text x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23fff'>D</text></svg>">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deposit PM 101">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--bg:#f6f7f5;--card:#fff;--ink:#1d2523;--muted:#5d6966;--line:#dfe4e1;--brand:#1f4e46;--brand2:#2f7a6c;--ok:#1d7a46;--okbg:#e6f4ea;--bad:#a8322d;--badbg:#fbeaea;--warn:#8a5a00;--warnbg:#fff4dc;--radius:12px}
 @media (prefers-color-scheme:dark){:root{--bg:#121615;--card:#1b2120;--ink:#e6ebe9;--muted:#9aa7a3;--line:#2c3532;--brand:#7cc4b4;--brand2:#5fb3a1;--ok:#6fd39a;--okbg:#16301f;--bad:#f08b86;--badbg:#3a1d1c;--warn:#f1c165;--warnbg:#3a2e12}}
@@ -14,7 +18,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--brand2)}
-.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;padding-top:max(10px,env(safe-area-inset-top));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none}
 .logo{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--brand);color:#fff;font-weight:800}
 @media (prefers-color-scheme:dark){.logo{color:#0d1211}}
@@ -75,6 +79,7 @@ input[type=url],input[type=text]{width:100%;font:inherit;padding:9px;border-radi
 @media print{.topbar,.foot,button,.tabs{display:none}details.lesson{break-inside:avoid}}
 .opt:disabled{opacity:1;cursor:default}
 .opt:disabled:not(.correct):not(.wrong){color:var(--muted)}
+.foot{padding-bottom:max(30px,env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
