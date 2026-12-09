@@ -251,8 +251,14 @@ window.COURSE_DATA={"title":"Deposit Product Management 101","subtitle":"Seven d
       });
       h += "</div>";
     }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (ios && !navigator.standalone && /^https:$/.test(location.protocol) && !state.iosHintDismissed) {
+      h = "<div class='card' id='ios-hint'><strong>Install on your iPhone or iPad.</strong> In Safari, tap the Share button, then <strong>Add to Home Screen</strong>. The app opens full screen and works offline. Progress in the installed app is kept separately from Safari, so install first, or move progress with Settings, Export and Import. <div class='row' style='margin-top:8px'><button id='ios-ok'>Got it</button></div></div>" + h;
+    }
     if (state.coachLink) h += "<div class='card'>Your coaching thread: <a href='" + esc(state.coachLink) + "' target='_blank' rel='noopener'>open</a></div>";
     app.innerHTML = h;
+    var iok = document.getElementById("ios-ok");
+    if (iok) iok.addEventListener("click", function () { state.iosHintDismissed = true; save(); viewHome(); });
   }
 
   function dayTabs(day, tab) {
