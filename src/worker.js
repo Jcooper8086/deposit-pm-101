@@ -27,7 +27,7 @@ function newCode() {
 function cleanState(s) {
   if (!s || typeof s !== "object" || s.v !== 1) return null;
   const out = {};
-  for (const k of ["v", "started", "lastVisit", "resetAt", "lessons", "quiz", "sims", "leader", "notes", "questions", "coachLink", "iosHintDismissed", "stamps"]) {
+  for (const k of ["v", "started", "lastVisit", "resetAt", "lessons", "quiz", "sims", "leader", "notes", "questions", "coachLink", "myLinks", "iosHintDismissed", "stamps"]) {
     if (s[k] !== undefined) out[k] = s[k];
   }
   return out; // private modules are never part of synced state

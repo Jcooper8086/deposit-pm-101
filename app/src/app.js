@@ -9,7 +9,7 @@
 
   // ---------- storage ----------
   function blank() {
-    return { v: 1, started: new Date().toISOString(), lastVisit: null, resetAt: 0, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, questions: {}, coachLink: "", iosHintDismissed: false, stamps: {} };
+    return { v: 1, started: new Date().toISOString(), lastVisit: null, resetAt: 0, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, questions: {}, coachLink: "", myLinks: [], iosHintDismissed: false, stamps: {} };
   }
   function load() {
     try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.v === 1) return Object.assign(blank(), s); } catch (e) {}
@@ -126,11 +126,23 @@
     });
   }
 
+  function cleanLinks(list) {
+    return (Array.isArray(list) ? list : []).filter(function (l) { return l && typeof l.t === "string" && /^https:\/\//.test(l.u || ""); })
+      .slice(0, 6).map(function (l) { return { t: l.t.slice(0, 40), u: String(l.u).slice(0, 500) }; });
+  }
+  function linksRow() {
+    var L = cleanLinks(state.myLinks);
+    if (!L.length) return "";
+    return "<div class='row mylinks'>" + L.map(function (l, i) {
+      return "<a class='btn" + (i === 0 ? " primary" : "") + "' href='" + esc(l.u) + "' target='_blank' rel='noopener'>" + esc(l.t) + "</a>";
+    }).join("") + "</div>";
+  }
   function viewHome() {
     var ov = overall(), qa = quizAvg();
     var next = COURSE.days.filter(function (d) { return dayProgress(d).pct < 100; })[0];
     var h = "<h1>" + esc(COURSE.title) + "</h1><p class='muted'>" + esc(COURSE.subtitle) +
       ". Each day has lessons, questions a deposit leader must answer, a knowledge check and a simulation. Plan on 3 to 4 hours a day.</p>";
+    h += linksRow();
     h += "<div class='stats'><div class='stat'><span class='muted'>Course complete</span><b>" + ov + "%</b>" + bar(ov) + "</div>" +
       "<div class='stat'><span class='muted'>Average best quiz score</span><b>" + (qa === null ? "Not started" : qa + "%") + "</b></div>" +
       "<div class='stat'><span class='muted'>Next up</span><b style='font-size:17px'>" + (next ? "Day " + esc(next.id) : "All done") + "</b>" +
@@ -458,6 +470,8 @@
       "<div class='row'><button id='export' class='primary'>Export progress</button><label class='btn'>Import progress<input type='file' id='import' accept='application/json,.json' hidden></label></div></div>";
     h += "<div class='card'><h3 style='margin-top:0'>Your Claude link</h3><p class='muted'>Optional. Paste the link to the Claude project or chat where you work through the course. Ask Claude now opens it (instead of a new chat), and the home page shows it. Saved on this device and synced to your other devices if sync is on.</p>" +
       "<input type='url' id='coach' placeholder='https://' value='" + esc(state.coachLink || "") + "'><div class='row' style='margin-top:8px'><button id='coach-save'>Save link</button></div></div>";
+    h += "<div class='card'><h3 style='margin-top:0'>Your links</h3><p class='muted'>Optional buttons at the top of the home page, such as your own planning pages. One per line, as Name | https://link. Up to six. Saved on this device and synced if sync is on; never part of the public course.</p>" +
+      "<textarea id='mylinks' rows='4' placeholder='Prep Hub | https://...'>" + esc(cleanLinks(state.myLinks).map(function (l) { return l.t + " | " + l.u; }).join("\n")) + "</textarea><div class='row' style='margin-top:8px'><button id='links-save'>Save links</button></div></div>";
     h += "<div class='card'><h3 style='margin-top:0'>Private modules</h3><p class='muted'>Load an optional practice module file (.json). It stays on this device and is never uploaded.</p>" +
       "<label class='btn'>Load a module<input type='file' id='module' accept='application/json,.json' hidden></label>" +
       (modules.length ? "<ul>" + modules.map(function (m, i) { return "<li>" + esc(m.title) + " <button data-rm='" + i + "'>Remove</button></li>"; }).join("") + "</ul>" : "") + "</div>";
@@ -481,6 +495,13 @@
       var v = document.getElementById("coach").value.trim();
       if (v && !/^https:\/\//.test(v)) return alertBox("Use a link that starts with https://");
       state.coachLink = v; touch("coachLink"); save(); alertBox("Saved.");
+    });
+    document.getElementById("links-save").addEventListener("click", function () {
+      var raw = document.getElementById("mylinks").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+      var list = raw.map(function (x) { var i = x.lastIndexOf("|"); return i < 0 ? { t: "Link", u: x } : { t: x.slice(0, i).trim(), u: x.slice(i + 1).trim() }; });
+      var ok = cleanLinks(list);
+      if (ok.length !== list.length) return alertBox("Each line needs a name, a | and a link that starts with https://");
+      state.myLinks = ok; touch("myLinks"); save(); alertBox("Saved.");
     });
     document.getElementById("module").addEventListener("change", function (e) {
       readJson(e.target.files[0], function (obj) {
@@ -631,6 +652,14 @@
     else if (parts[0] === "review") viewReview();
     else if (parts[0] === "questions") viewQuestions(parts[1]);
     else if (parts[0] === "settings") viewSettings();
+    else if (parts[0] === "links" && parts[1]) {
+      try {
+        var b = parts.slice(1).join("/").replace(/-/g, "+").replace(/_/g, "/");
+        var got = cleanLinks(JSON.parse(decodeURIComponent(escape(atob(b)))));
+        if (got.length) { state.myLinks = got; touch("myLinks"); save(); }
+      } catch (e) { }
+      history.replaceState(null, "", location.pathname + "#/"); viewHome();
+    }
     else viewHome();
     if (!fromSync && !/\/(quiz|sim)$/.test(hash)) window.scrollTo(0, 0);
   }

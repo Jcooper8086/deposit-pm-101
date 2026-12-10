@@ -10,7 +10,7 @@ window.mergeProgress = function mergeProgress(a, b) {
     v: 1,
     started: [a.started, b.started].filter(Boolean).sort()[0] || new Date().toISOString(),
     lastVisit: [a.lastVisit, b.lastVisit].filter(Boolean).sort().pop() || null,
-    resetAt, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, questions: {}, coachLink: "", iosHintDismissed: false, stamps: {}
+    resetAt, lessons: {}, quiz: {}, sims: {}, leader: {}, notes: {}, questions: {}, coachLink: "", myLinks: [], iosHintDismissed: false, stamps: {}
   };
   const pick = (path, va, vb) => {
     const ta = sa[path] || 0, tb = sb[path] || 0;
@@ -68,7 +68,7 @@ window.mergeProgress = function mergeProgress(a, b) {
     out.questions[id] = q;
     const t = Math.max(tx, ty); if (t) out.stamps[path] = t;
   }
-  for (const f of ["coachLink", "iosHintDismissed"]) {
+  for (const f of ["coachLink", "myLinks", "iosHintDismissed"]) {
     const r = pick(f, a[f], b[f]);
     if (!r.skip && r.v !== undefined) { out[f] = r.v; if (r.t) out.stamps[f] = r.t; }
   }

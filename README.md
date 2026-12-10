@@ -18,3 +18,6 @@ A seven-day, bank-agnostic course to fluency in deposit product management, with
 Cloudflare Workers with static assets (`wrangler.jsonc` serves `./public` and runs `src/worker.js` for `/api/*`). Connect this repo in the Cloudflare dashboard under Workers & Pages, Create, Import a repository. No build command is needed. The `SYNC` KV namespace is created automatically on first deploy; if it is not, create a KV namespace and bind it to the Worker as `SYNC`.
 
 Content as of December 9, 2026. Regulations and market data change; check the cited sources before relying on time-sensitive items.
+
+## Your links (home page buttons)
+Settings > Your links adds up to six buttons at the top of the home page (Name | https://link, one per line). They are stored in the learner's own progress and sync with the sync code; they are never part of the public build. A setup link of the form `#/links/<base64url JSON [{"t":"Name","u":"https://..."}]>` saves them in one tap and returns to the home page.
