@@ -122,50 +122,50 @@ Your existing savings book is $500 million at 0.40%. You launch a savings specia
 
 ### Q2
 Which control most directly limits cannibalization on a savings promotion?
-- [x] New-money-only eligibility enforced by the system
-- [ ] A higher marketing budget
-- [ ] Longer branch hours
-- [ ] A larger bonus
+- [x] New-money-only eligibility, enforced in the system
+- [ ] A short promotion window, so fewer customers notice it
+- [ ] Requiring a branch visit to open the promotional account
+- [ ] A tiered rate that pays the special only above $25,000
 > **Why:** New-money rules stop existing balances from simply repricing into the higher rate.
 
 ### Q3
 Under Regulation DD, how far ahead must a bank send a maturity notice for an automatically renewing CD with a term longer than one month, if there is no grace period of at least 5 days?
-- [ ] 10 calendar days
+- [ ] At least 10 calendar days before maturity
 - [x] At least 30 calendar days before maturity
-- [ ] 60 calendar days
-- [ ] No notice is required
+- [ ] At least 60 calendar days before maturity
+- [ ] No notice, since the CD renews automatically
 > **Why:** Section 1030.5 requires the notice at least 30 calendar days before maturity, or 20 days before the end of a grace period of at least 5 days.
 
 ### Q4
 What does it usually mean when more than 20% of a product's balances are on exception pricing?
-- [ ] Bankers are performing well.
-- [x] The posted rate is not the real market price, and the product or tier should be repriced or redesigned.
-- [ ] The bank is undercapitalized.
-- [ ] The product is too simple.
+- [ ] Bankers are using judgment well, and the posted rates can stay where they are.
+- [x] The posted rate isn't the real price, so reprice or redesign the tier.
+- [ ] Exceptions are normal at that level, so tighten approvals rather than reprice.
+- [ ] Bankers need more training, since exceptions show they cannot sell value.
 > **Why:** Heavy exception use means the board rate is uncompetitive for that segment and the exception process has become the pricing process.
 
 ### Q5
 A bank that is adequately (but not well) capitalized wants to run a deposit special. What constraint applies?
-- [ ] None
-- [x] It may not solicit deposits above the applicable FDIC rate cap, and needs a waiver to accept brokered deposits.
-- [ ] It must pay at least the national rate.
-- [ ] It must get CFPB approval.
+- [ ] None, as long as the special stays within the bank's own pricing policy.
+- [x] It can't solicit above the FDIC rate cap, and needs a waiver for brokered.
+- [ ] It must pay at least the FDIC national rate to attract the new deposits.
+- [ ] It needs CFPB approval before advertising any deposit rate above market.
 > **Why:** Section 29 of the FDI Act and 12 CFR 337.6 and 337.7 restrict brokered deposits and deposit rates for banks that are not well capitalized.
 
 ### Q6
 Why might a bank run a 13-month CD special instead of raising its 12-month rate?
-- [ ] Regulators require odd terms.
-- [x] To gather term money at a premium without repricing all standard 12-month CDs at renewal.
-- [ ] Because odd-term CDs are insured at a higher limit.
-- [ ] Because odd terms avoid Regulation DD.
+- [ ] Odd terms are insured separately, so customers can get extra coverage.
+- [x] It gathers term money without repricing every 12-month CD at renewal.
+- [ ] Odd-term CDs avoid the Regulation DD disclosure and notice requirements.
+- [ ] A 13-month term earns a lower FTP charge, so the special costs less.
 > **Why:** Odd-term specials isolate the premium to new money and planned balances, and leave the standard curve intact.
 
 ### Q7
 Which statement about affluent customers and rate is best supported by research?
-- [ ] Nearly all affluent customers switch for a higher rate.
-- [x] A minority (around 38%) say they would switch for a higher rate; relationship and convenience matter more for most.
-- [ ] Affluent customers never move money for rate.
-- [ ] Rate is irrelevant to every segment.
+- [ ] Most affluent customers say they would switch for a higher savings rate.
+- [x] About 38% would switch for rate; for most, relationship matters more.
+- [ ] Affluent customers rarely move money for rate; they move for advice.
+- [ ] Rate matters equally across segments, so affluent need no special case.
 > **Why:** Curinos found 38% of affluent customers would switch for a higher rate. Rate matters for a meaningful minority and for large balances, so price selectively.
 
 ## Simulation: The competitor special

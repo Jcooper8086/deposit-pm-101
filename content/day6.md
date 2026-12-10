@@ -158,23 +158,23 @@ A client has $800,000 in average collected balances, the ECR is 0.50%, and the m
 
 ### Q2
 Why do banks often use an earnings credit instead of paying interest on analyzed business checking?
-- [ ] Federal law prohibits interest on business checking.
-- [x] It offsets service fees, ties balances to services and does not pay cash interest.
-- [ ] It is insured above $250,000.
-- [ ] It avoids all fees.
+- [ ] Federal law still prohibits paying interest on business checking accounts.
+- [x] It offsets fees, ties balances to services and pays no cash interest.
+- [ ] Earnings credits are insured above $250,000, unlike interest-bearing balances.
+- [ ] It lets the bank waive all fees, so clients never see an analysis charge.
 > **Why:** The prohibition on business checking interest was repealed in 2011, but ECR remains common because it links balances to service fees.
 
 ### Q3
 Which option keeps a large client's balances on the bank's balance sheet while extending FDIC coverage?
-- [ ] Money market mutual fund sweep
-- [x] Reciprocal deposits through a deposit placement network
-- [ ] Loan sweep
-- [ ] Paying by commercial card
+- [ ] A money market mutual fund sweep for the excess
+- [x] Reciprocal deposits through a placement network
+- [ ] A repurchase agreement sweep for excess balances
+- [ ] A loan sweep that pays down the credit line
 > **Why:** Reciprocal (two-way) deposits remain deposits at the bank and spread coverage across network banks. A one-way placement would extend coverage but move the money off the balance sheet.
 
 ### Q4
 Which treasury service is the best example of a fraud control that also anchors the operating relationship?
-- [ ] Paper statements
+- [ ] Remote deposit capture
 - [x] Positive pay
 - [ ] Lockbox
 - [ ] Merchant services
@@ -182,26 +182,26 @@ Which treasury service is the best example of a fraud control that also anchors 
 
 ### Q5
 Which statement best reflects the link between lending and deposits?
-- [ ] Mortgages are the main source of new deposits.
-- [x] Business lending tied to the operating account is a deposit lever; consumer lending mainly retains and deepens existing households.
-- [ ] Lending and deposits are unrelated.
-- [ ] Home equity lines always bring new checking accounts.
+- [ ] Mortgages are the main source of new deposits, through escrow, autopay and closing.
+- [x] Business loans tied to operating accounts move deposits; consumer loans deepen.
+- [ ] Home equity lines bring new checking accounts, since most of them require autopay.
+- [ ] Lending and deposits are separate businesses that rarely drive each other's growth.
 > **Why:** Operating account expectations in business credit bring balances; consumer loans seldom bring new deposit relationships on their own.
 
 ### Q6
 Which rule governs unauthorized wire transfers on a business account?
-- [ ] Regulation E
-- [ ] Regulation DD
+- [ ] Regulation E, the same as a consumer account
+- [ ] Regulation CC funds availability rules
 - [x] UCC Article 4A and the account agreement
-- [ ] Regulation CC
+- [ ] The bank's own fraud policy, at its discretion
 > **Why:** Regulation E applies to consumer accounts. Article 4A governs funds transfers like wires for business accounts.
 
 ### Q7
 A money market mutual fund sweep has what effect on bank funding?
-- [ ] Increases deposits
-- [x] Moves the balance off the balance sheet, so it provides no deposit funding
-- [ ] Converts it to a time deposit
-- [ ] Doubles FDIC coverage
+- [ ] It raises deposits, since the fund holds the money at the bank.
+- [x] It moves the balance off the balance sheet, so it funds nothing.
+- [ ] It converts the balance into a time deposit with a fixed term.
+- [ ] It doubles FDIC coverage through the fund's custodian bank.
 > **Why:** The funds are invested in a mutual fund outside the bank; the bank may earn a fee but loses the funding.
 
 ### Q8
@@ -214,10 +214,10 @@ A client keeps $500,000 in collected balances, generates $450 of service charges
 
 ### Q9
 A bank offers a 0.25% rate discount on small business lines for borrowers with business checking and autopay. Most borrowers who take it already had their checking with the bank. What is the main problem?
-- [ ] The discount violates Regulation DD.
-- [x] Leakage: the bank pays a discount for balances it already had, so the incremental deposits may not justify the cost.
-- [ ] Autopay increases fraud losses.
-- [ ] Business lines cannot be linked to deposits.
+- [ ] The discount violates Regulation DD, since it isn't disclosed as interest.
+- [x] Leakage: it pays for balances the bank already had, adding few new deposits.
+- [ ] Autopay raises fraud and returned-payment losses on the business lines.
+- [ ] Rate discounts can't legally be tied to deposit accounts for businesses.
 > **Why:** Relationship pricing should be judged on incremental balances. Measure how many borrowers already had the account and compare with a control group.
 
 ## Simulation: Recapturing swept balances

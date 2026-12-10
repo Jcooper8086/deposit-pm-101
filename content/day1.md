@@ -193,34 +193,34 @@ A bank has $20 billion of deposits, of which $6 billion are noninterest-bearing.
 
 ### Q2
 Which statement about Regulation D is accurate today?
-- [ ] Federal law still caps savings accounts at six convenient withdrawals per month.
-- [x] The Federal Reserve deleted the six-per-month limit in April 2020, but banks may keep their own limits.
-- [ ] Banks must hold 10% reserves against transaction accounts.
-- [ ] Money market deposit accounts are classified as transaction accounts.
+- [x] The Fed deleted the six-per-month limit in 2020, though banks may keep their own.
+- [ ] Federal law still limits savings to six convenient withdrawals or transfers a month.
+- [ ] The limit was removed for savings but still applies to money market deposit accounts.
+- [ ] Banks must still hold 10% reserves against transaction accounts above the exemption.
 > **Why:** The interim final rule of April 24, 2020 removed the federal limit; reserve requirements went to zero on March 26, 2020. Many banks kept a limit to preserve the savings and checking distinction.
 
 ### Q3
 Why does a rising loan-to-deposit ratio make each new core deposit dollar more valuable?
-- [ ] Because regulators cap the ratio at 80%.
-- [x] Because the marginal loan is funded with wholesale money, so a core deposit replaces higher-cost borrowing.
-- [ ] Because deposits earn interest income.
-- [ ] Because it lowers the FDIC assessment rate.
+- [x] The next loan is funded with wholesale money, which the deposit can replace.
+- [ ] Regulators cap the ratio near 80%, so deposits are needed to stay compliant.
+- [ ] A higher ratio raises interest income, and deposits share in that income.
+- [ ] More deposits lower the bank's FDIC assessment rate as the ratio rises.
 > **Why:** The value of a deposit is the cost of the funding it replaces minus what you pay for it. When the bank is borrowing at the margin, that replacement cost is the wholesale rate.
 
 ### Q4
-Which deposit type typically has the highest rate sensitivity?
-- [ ] Noninterest-bearing business checking
-- [ ] Consumer savings
-- [x] Certificates of deposit at origination and maturity
-- [ ] IOLTA accounts
+Market rates rise 150 basis points. At a typical bank, which balances reprice soonest and furthest?
+- [ ] Noninterest-bearing business checking held for payments
+- [ ] Consumer statement savings with posted tiered rates
+- [x] CDs, as they open and mature at market rates
+- [ ] Interest checking held by primary households
 > **Why:** CDs are priced to the market when opened and repriced at maturity, so their betas are highest. Checking betas are lowest.
 
 ### Q5
 Which item is a deposit product manager most likely to own outright rather than influence?
-- [ ] The federal funds rate assumption in the budget
-- [ ] Branch staffing levels
-- [x] Product features, fees and waiver design, with Legal and Compliance review
-- [ ] The core banking system vendor choice
+- [ ] The rate paid on each product, since product sets deposit pricing
+- [ ] Branch staffing, since the product drives demand for bankers
+- [x] Features, fees and waivers, with Legal and Compliance review
+- [ ] The core system vendor, since it limits what products can do
 > **Why:** Features, fees and waivers are the core of product definition. Rates, staffing and technology are typically decided elsewhere, with product input.
 
 ### Q6
@@ -233,10 +233,10 @@ According to J.D. Power's 2026 retail banking study, which dimension ranks first
 
 ### Q7
 Which segmentation is usually most actionable for deposit decisions?
-- [ ] Age alone
-- [x] A value basis combined with a behavioral basis (for example mass affluent and primary vs mass affluent and secondary)
-- [ ] Zip code alone
-- [ ] Customer tenure alone
+- [ ] Age bands, since needs and channel use track closely with age group
+- [x] Value plus behavior, such as affluent primary vs affluent secondary
+- [ ] Geography, since branch proximity still drives most account choices
+- [ ] Tenure, since long-tenured customers hold the most stable balances
 > **Why:** Value tells you what a customer is worth; behavior tells you what to do about it. Demographics are useful for eligibility and marketing but rarely explain behavior on their own.
 
 ### Q8
@@ -249,18 +249,18 @@ In the Federal Reserve's 2025 SHED survey, which age group of banked adults was 
 
 ### Q9
 Two checking products serve the same segment for the same job, and one is cheaper. What usually happens?
-- [ ] Customers split evenly between them.
-- [x] Customers choose the cheaper one and the other stalls: a fencing problem.
-- [ ] The more expensive one wins on brand.
-- [ ] Regulators require the bank to merge them.
+- [ ] Customers split between them based on which one the banker presents.
+- [x] Customers pick the cheaper one and the other stalls: a fencing problem.
+- [ ] The pricier one wins, because customers read price as a signal of value.
+- [ ] Both grow, because more choice raises overall conversion on the shelf.
 > **Why:** Without a distinct segment, job or reason to pay, customers default to the cheapest option. The segment-to-shelf grid exposes this.
 
 ### Q10
 Which set of levers does a bank typically use to build a product for students?
-- [ ] A higher APY and a $25,000 balance waiver
-- [x] Age-based eligibility, no monthly fee, mobile and parental-control features, and a conversion path to core checking
-- [ ] Dedicated private bankers
-- [ ] Analysis pricing with an earnings credit
+- [ ] A higher APY and a balance waiver, since students value earning interest
+- [x] Age eligibility, no fee, parental controls and a path into core checking
+- [ ] A dedicated banker and in-branch onboarding to build the relationship early
+- [ ] A cash bonus for opening, since cash drives most first-account decisions
 > **Why:** Eligibility, waivers, features and a conversion path match the segment's job and set up the next relationship.
 
 ## Simulation: Your first week, first number

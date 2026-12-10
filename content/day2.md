@@ -136,10 +136,10 @@ A money market account has $400 million in balances and pays 3.20%. Market rates
 
 ### Q2
 Why do non-maturity deposits need a behavioral model for FTP?
-- [ ] Because regulators set their FTP rate.
-- [x] Because they have no contractual maturity, so their expected life and rate sensitivity must be estimated to credit them correctly.
-- [ ] Because they are always uninsured.
-- [ ] Because they earn interchange income.
+- [ ] Their FTP rate is set by regulators, so the model must match the published curve.
+- [x] No contractual maturity, so expected life and rate sensitivity must be estimated.
+- [ ] They reprice daily, so the model only needs the overnight rate to credit them.
+- [ ] Most are uninsured, so the model must charge for run risk on every balance.
 > **Why:** Checking, savings and MMDA balances can leave any day but often stay for years. The model estimates how long they stay and how their rates move.
 
 ### Q3
@@ -152,10 +152,10 @@ Which deposit generally has the lowest assumed 30-day outflow under the LCR fram
 
 ### Q4
 In the hiking cycle that began in 2022, how did the speed of deposit beta compare with 2015 to 2019?
-- [ ] Betas never reached prior-cycle levels.
-- [x] Betas reached the prior cycle's peak in about one year instead of three.
-- [ ] Betas were negative throughout.
-- [ ] Betas were identical in speed and level.
+- [ ] Betas stayed below the prior cycle's levels for the entire period.
+- [x] Betas hit the prior cycle's peak in about one year instead of three.
+- [ ] Betas moved at the same speed, but peaked at a much higher level.
+- [ ] Betas lagged more than before because deposits were so plentiful.
 > **Why:** The New York Fed found the cumulative interest-bearing beta reached almost 0.4 by end-2022, matching the 2015 to 2019 peak in about a third of the time.
 
 ### Q5
@@ -176,18 +176,18 @@ A promotional savings rate pulls in $200 million, but analysis shows $150 millio
 
 ### Q7
 Which change would most improve the contribution of a typical consumer checking account?
-- [ ] Cutting statement printing costs by half
-- [x] Making it the customer's primary account so the average balance doubles
-- [ ] Raising the monthly fee by $1 for customers who already have it waived
-- [ ] Adding a new card design
+- [ ] Cutting statement printing costs in half across the book
+- [x] Making it primary, so the average balance doubles
+- [ ] Raising the fee $1 on accounts that already waive it
+- [ ] Adding a new debit card design to lift activation
 > **Why:** Net interest on the balance dominates checking economics. Primacy drives balances.
 
 ### Q8
 What is the single most useful question to ask Finance about FTP in your first week?
-- [ ] Who built the FTP model?
-- [x] What curve and assumptions are used for each deposit product, and when were decay and beta last back-tested?
-- [ ] Can product set its own FTP rates?
-- [ ] Why does FTP exist?
+- [ ] Who built the FTP model, and which team in Finance maintains it today?
+- [x] Which curve and decay assumptions apply to each product, and when tested?
+- [ ] Can product set its own FTP rates for promotions and for new launches?
+- [ ] What FTP rate will each product be measured against in next year's plan?
 > **Why:** It surfaces whether the value signals you will manage to are current, and invites a working relationship with Treasury instead of a turf fight.
 
 ## Simulation: The CFO wants a beta answer

@@ -248,17 +248,17 @@ J.D. Power's 2026 study found that what share of customers moved money away from
 
 ### Q2
 A bonus offer brings in 10,000 accounts, but 40% close by month eight. What is the most likely design flaw?
-- [ ] The bonus was too small.
-- [x] The requirements and hold period did not require real primary behavior or outlast bonus-chaser behavior.
-- [ ] The marketing was too broad.
-- [ ] Regulation DD prevents clawbacks.
+- [ ] The bonus was too small to keep customers past the first statement cycle.
+- [x] Its terms didn't require primary behavior or outlast the bonus-chaser window.
+- [ ] The offer was marketed too broadly, so it reached the wrong customers.
+- [ ] Regulation DD stopped the bank from clawing back the bonus on early closure.
 > **Why:** Bonuses must require recurring direct deposit and a hold period, with clear clawback terms, to attract and keep primary customers.
 
 ### Q3
 Which onboarding milestone is the strongest single indicator that a new account is becoming primary?
 - [ ] Ordering checks
 - [x] Recurring direct deposit
-- [ ] Receiving a welcome email
+- [ ] Enrolling in mobile banking
 - [ ] Choosing paperless statements
 > **Why:** Direct deposit signals the account is where income lands, which drives balances and transactions.
 
@@ -272,66 +272,66 @@ What is the payback period for a $390 acquisition cost on an account that contri
 
 ### Q5
 Why should a deposit leader focus on balance attrition, not just account attrition?
-- [ ] Account attrition is not measurable.
+- [ ] Closed accounts are hard to measure, so balances are easier to track.
 - [x] Most deposit loss happens as balances drift out of accounts that stay open.
-- [ ] Regulators require it.
-- [ ] Balance attrition is always zero.
+- [ ] Regulators measure balance attrition in their liquidity stress tests.
+- [ ] Account closures mostly reflect deaths and moves the bank can't influence.
 > **Why:** Customers move money without closing accounts; account counts miss the bigger loss.
 
 ### Q6
 Which journey stage is most often owned by operations, yet drives retention heavily?
-- [ ] Research and consideration
-- [x] Problems and escalations (fraud, disputes, card replacement)
-- [ ] Advertising
-- [ ] Rate setting
+- [ ] Research and consideration, through the website and reviews
+- [x] Problems and escalations: fraud, disputes, card replacement
+- [ ] Account opening, through the digital application and ID checks
+- [ ] Rate setting, through the monthly pricing review with Treasury
 > **Why:** Poorly handled fraud and disputes erode trust, the top satisfaction driver. Product must influence these processes.
 
 ### Q7
-Curinos reports digital players capture what share of primary-bank switchers each year?
-- [ ] 10%
-- [ ] 30%
-- [x] 58%
-- [ ] 90%
-> **Why:** 58%. About 30% of switchers still require a physical presence, which is where branch banks can win.
+You are sizing the digital-first threat for a bank whose markets are mostly small towns. How should you use the Curinos finding that digital players win 58% of primary-bank switchers?
+- [ ] Apply it directly: plan for digital players to take most switchers.
+- [x] Treat it as large-metro evidence and check local share shifts first.
+- [ ] Ignore it, since small-town customers don't bank with digital players.
+- [ ] Use it as a floor, since digital share runs higher outside the metros.
+> **Why:** The 58% comes from the top 70+ markets. In smaller markets, community and regional banks often win switchers, so check FDIC Summary of Deposits shifts and your own outflow destinations before sizing the threat.
 
 ### Q8
-In Morning Consult's October 2026 survey for the ABA, what was the most-used banking method?
-- [ ] Branch
-- [ ] Online by computer
-- [x] Mobile app
-- [ ] Telephone
-> **Why:** Mobile app 44%, online 20%, branch 10%. Baby Boomers are the exception, split between online (34%) and mobile (32%), with 18% mainly using branches.
+An account costs $390 to acquire and contributes $13 a month. A quarter of new accounts close within the first year. How does that change the 30-month payback?
+- [ ] No change, because payback is measured on each account that stays open.
+- [x] It lengthens, since survivors must recover the cost of accounts that left.
+- [ ] It shortens, since the accounts that close tend to be the least profitable.
+- [ ] No change, because the bonus can be clawed back from the early closers.
+> **Why:** Cohort payback has to recover the acquisition cost of every account opened, including the ones that close early. With attrition, each surviving account carries more of that cost, so payback stretches well past 30 months. Lesson 5.6 works an example with retention.
 
 ### Q9
 A customer is tricked by a scammer into sending $2,000 through P2P to a stranger. Under Regulation E, what generally applies?
-- [ ] The bank must reimburse in full as an unauthorized transfer.
-- [x] It is generally treated as an authorized payment, so Regulation E does not require reimbursement, though the bank must still investigate a reported error.
-- [ ] Liability is capped at $50.
-- [ ] Regulation E does not apply to P2P at all.
+- [ ] The bank must reimburse in full, since the customer was induced into it by fraud.
+- [x] Generally authorized: no Reg E refund required, but the claim is investigated.
+- [ ] Liability is capped at $50, the same as for a lost or stolen debit card.
+- [ ] Reg E doesn't cover P2P, so only the payment network's rules decide it.
 > **Why:** Regulation E covers unauthorized electronic transfers. Authorized push payment scams generally fall outside reimbursement requirements, which is why scam prevention and customer care matter so much.
 
 ### Q10
 A bank wants to change its checking waiver criteria. Which dependency most often determines how fast it can launch?
-- [ ] The marketing calendar
-- [x] How the core banking system configures fees and waivers, and the lead time to change it
-- [ ] The FDIC national rate
-- [ ] The Zelle network
+- [ ] The marketing calendar and the timing of the next campaign
+- [x] How the core system configures fees and waivers, and its lead time
+- [ ] Compliance review of the new disclosures and change-in-terms notices
+- [ ] Branch training, since bankers must explain the new criteria
 > **Why:** Some cores make waiver changes a configuration; others need custom development. Know the lead time before committing a date, and add the 30-day change notice.
 
 ### Q11
 Which is the best measure of digital engagement?
-- [ ] Number of customers enrolled in online banking
-- [x] Monthly active users of each capability (logins, P2P, bill pay, alerts), by segment
-- [ ] App downloads
-- [ ] Number of features in the app
+- [ ] Customers enrolled in online banking, by segment
+- [x] Monthly active use of each capability, by segment
+- [ ] App downloads and app store ratings each month
+- [ ] Number of features released in the app each year
 > **Why:** Enrollment without use is not engagement. Active use predicts primacy and retention.
 
 ### Q12
 Why is "direct deposit set up" a weak success measure for a paycheck-acquisition program today?
-- [ ] Direct deposit no longer predicts primacy.
-- [x] Most workers already have direct deposit and many new accounts are secondary, so a setup can be a small split of the paycheck; primary households and balances at 6 and 12 months show whether the bank actually won.
-- [ ] Regulation E prohibits counting it.
-- [ ] Direct deposit setups cannot be measured.
+- [ ] Direct deposit no longer predicts primacy, so drop it as a measure.
+- [x] Many setups are small splits into secondary accounts; later balances show the win.
+- [ ] Regulation E limits how banks can count direct deposits in incentive programs.
+- [ ] Setups are hard to see, since payroll providers don't report them to banks.
 > **Why:** With 92.7% of workers already on direct deposit and 47% of new checking accounts secondary, the question is whether the bank became primary, which shows up in balances and behavior over time.
 
 ## Simulation: The bonus that looked great

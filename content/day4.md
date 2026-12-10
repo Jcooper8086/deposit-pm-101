@@ -128,33 +128,33 @@ Test the proposition with bankers and customers. If a banker cannot repeat it af
 
 ### Q1
 A bank's entry checking account is waived for anyone choosing paperless statements, and 85% of new accounts open in it. What is the most likely problem?
-- [ ] The fee is too high.
-- [x] The waiver does not fence the product, so it cannibalizes higher tiers and does not reward value-creating behavior.
-- [ ] Paperless statements are illegal as a waiver.
-- [ ] The bank needs more branches.
+- [ ] The monthly fee is set too high, so customers pick paperless just to avoid it.
+- [x] The waiver fences nothing, so it pulls from higher tiers and rewards no value.
+- [ ] Customers clearly prefer paperless, so the lineup is working as it was designed.
+- [ ] The entry account lacks interest, so the bank should add a rate to compete.
 > **Why:** Nearly everyone chooses paperless, so the waiver distinguishes no one. Better waivers reward direct deposit, balances or relationship depth.
 
 ### Q2
 Under Regulation E, for which transactions must a consumer opt in before a bank may charge an overdraft fee?
-- [ ] Checks and ACH debits
-- [x] ATM withdrawals and one-time debit card transactions
-- [ ] Recurring debit card payments
-- [ ] All transactions
+- [ ] Checks and ACH debits presented against the account
+- [x] ATM withdrawals and one-time debit card purchases
+- [ ] Recurring debit card payments, such as subscriptions
+- [ ] All overdrafts, whatever the payment channel used
 > **Why:** Section 1005.17 covers ATM and one-time debit card transactions only.
 
 ### Q3
 What happened to the CFPB's 2024 overdraft rule?
-- [ ] It took effect in October 2025.
-- [ ] It was struck down by the Supreme Court.
-- [x] Congress repealed it under the Congressional Review Act in 2025, which bars a substantially similar rule without new legislation.
-- [ ] It was replaced by a $3 cap.
+- [ ] It took effect in October 2025 for banks with more than $10 billion in assets.
+- [ ] A federal court struck it down in 2025 before its effective date arrived.
+- [x] Congress repealed it under the Congressional Review Act in 2025.
+- [ ] It was replaced by a $5 cap that applies to banks of every size.
 > **Why:** P.L. 119-10 nullified the rule. Regulation E opt-in, Regulation DD disclosures, UDAP and state law still apply.
 
 ### Q4
 A consumer reports an unauthorized debit card transaction 1 business day after learning of the loss of the card. What is the maximum liability under Regulation E?
 - [x] $50
 - [ ] $500
-- [ ] $0 under all circumstances
+- [ ] $0
 - [ ] Unlimited
 > **Why:** If reported within 2 business days of learning of the loss or theft, liability is capped at the lesser of $50 or the amount of unauthorized transfers. (Card network zero-liability policies often reduce this to $0 in practice.)
 
@@ -168,34 +168,34 @@ Since July 1, 2025, what is the minimum amount of a check deposit that must be a
 
 ### Q6
 A bank raises its monthly maintenance fee on an existing consumer checking product. What does Regulation DD require?
-- [ ] No notice
-- [ ] 10 days' notice
-- [x] At least 30 days' advance notice of the adverse change
-- [ ] 90 days' notice
+- [ ] No notice, if the change appears on the next periodic statement
+- [ ] At least 10 days' notice before the change takes effect
+- [x] At least 30 days' notice before the change takes effect
+- [ ] At least 90 days' notice before the change takes effect
 > **Why:** Section 1030.5(a) requires 30 days' advance notice of changes that adversely affect consumers.
 
 ### Q7
 Which statement about overdraft in today's environment is most accurate?
-- [ ] With the federal rule repealed, overdraft carries no regulatory or legal risk.
-- [x] Federal rules on opt-in and disclosure still apply, and UDAP, state law and litigation risk remain; competitive pressure from no-fee providers continues.
-- [ ] All overdraft fees are capped at $5.
-- [ ] Overdraft programs are banned for banks over $10 billion.
+- [ ] With the federal rule repealed, overdraft now carries little legal or regulatory risk.
+- [x] Opt-in and disclosure rules still apply, and UDAP, state law and lawsuits remain.
+- [ ] Federal agencies now cap overdraft fees at $5 for banks over $10 billion in assets.
+- [ ] Overdraft risk is now mainly a state issue, since federal rules no longer apply.
 > **Why:** The repeal removed one rule, not the rest of the framework or the market pressure.
 
 ### Q8
 When advertising a checking account bonus, what does Regulation DD require the ad to state?
-- [ ] Only the bonus amount
-- [x] The APY (if interest-bearing), the time requirement to earn the bonus, any minimum balance, and when the bonus will be provided
-- [ ] The bank's capital ratio
-- [ ] The competitor's offer
+- [ ] The bonus amount and the date the offer ends
+- [x] The APY if any, time to earn, minimum balance, and when paid
+- [ ] The bonus amount, and that it is reported as income on a 1099
+- [ ] The bonus amount and that the account must stay open 12 months
 > **Why:** Section 1030.8(f) sets the bonus advertising disclosures.
 
 ### Q9
 Which waiver criterion best supports primacy?
 - [ ] Paperless statements
 - [x] Recurring direct deposit
-- [ ] Opening a second checking account
-- [ ] Using the mobile app once
+- [ ] A $500 minimum daily balance
+- [ ] Monthly mobile app logins
 > **Why:** Direct deposit is the strongest single indicator that the account is the customer's primary operating account.
 
 ### Q10

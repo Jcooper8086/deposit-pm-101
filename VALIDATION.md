@@ -57,6 +57,13 @@ Source: reviews/synthesis.md (Product Office, from the Consumer PM, Business PM,
 - New lessons and decisions were appended, so saved progress on every device stays valid. Day 5 now 270 minutes, Day 6 210.
 - Connector: new get_all_qa tool exports every question and answer, grouped by day and lesson.
 
+## Knowledge check rework (Dec 10)
+Jonathan's Day 1 feedback: the right answer was usually the longest, most detailed option. Before the rework, the correct option was the single longest in 44 of 64 questions. After it, that's true in 10 of 64 and the correct option is the shortest in 7, both at or below chance (16 with four options).
+- Every wrong option now matches the right one in length and detail, and is built from a common practitioner mistake (for example "product sets deposit pricing," "apply the 58% everywhere," "payback is unchanged by attrition").
+- Four recall questions now test judgment: Day 1 Q4 (which balances reprice in a rate move), Day 5 Q7 (using a large-metro statistic in small-town markets), Day 5 Q8 (payback with attrition) and Day 7 Q7 (all-in vs branch-only share). The duplicate Summary of Deposits question on Day 7 is gone.
+- Correct answers and explanations are unchanged except for those four.
+- tools/build_course.py now fails the build if a correct option is more than 15% longer than every wrong one, or if the correct option is the longest in more than 35% of questions.
+
 ## Open items
 - Two Day 1 segment figures are secondary: the J.D. Power mobile benchmark (via eMarketer) and the Gen Z/Millennial share of new checking openings (J.D. Power, as cited in project research). Labeled in the text.
 - Curinos figures marked "as cited in project research" (25% new money; 38% affluent) come from project research and should be checked against the Curinos originals before quoting externally.

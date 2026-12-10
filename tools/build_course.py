@@ -44,6 +44,9 @@ def parse_quiz(text, errs, where):
         if n != 1: errs.append(f"{where} {qid}: {n} correct options")
         if len(opts) < 3: errs.append(f"{where} {qid}: only {len(opts)} options")
         if not why: errs.append(f"{where} {qid}: missing Why")
+        if n == 1 and len(opts) > 1:
+            c = next(len(o["text"]) for o in opts if o["correct"]); d = max(len(o["text"]) for o in opts if not o["correct"])
+            if c > 1.15 * d and c - d > 8: errs.append(f"{where} {qid}: correct option is much longer than every wrong one ({c} vs {d} chars), which gives it away")
         qs.append({"id": qid.strip(), "question": stem, "options": [{"text": o["text"], "correct": o["correct"]} for o in opts], "why": why.group(1) if why else ""})
     return qs
 
@@ -110,10 +113,14 @@ def main():
     course = {"title": "Deposit Product Management 101", "subtitle": "Seven days to fluency", "version": "1.0", "days": days}
     if inc_private: course["modules"] = private
     out.write_text(json.dumps(course, indent=1))
+    # length tell across the public course: the correct option should not be the longest much more often than chance
+    qs = [q for d in days for q in d["quiz"]]
+    lw = sum(1 for q in qs if len(q["options"]) > 1 and (lambda L, c: L[c] == max(L) and L.count(max(L)) == 1)([len(o["text"]) for o in q["options"]], [o["correct"] for o in q["options"]].index(True)))
+    if qs and lw / len(qs) > 0.35: errs.append(f"course: the correct option is the longest in {lw} of {len(qs)} questions (limit 35%)")
     hard = [e for e in errs if "(warning)" not in e]
     for e in errs: print(("WARN " if "(warning)" in e else "ERR  ") + e)
     nq = sum(len(d["quiz"]) for d in days); nd = sum(len(d["simulation"]["decisions"]) for d in days if d["simulation"])
-    print(f"days={len(days)} quiz_questions={nq} sim_decisions={nd} errors={len(hard)}")
+    print(f"days={len(days)} quiz_questions={nq} sim_decisions={nd} correct_is_longest={lw} errors={len(hard)}")
     sys.exit(1 if hard else 0)
 
 main()

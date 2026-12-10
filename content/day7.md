@@ -156,66 +156,66 @@ A product function works through influence. Build the rhythm deliberately.
 
 ### Q1
 Which metric is a leading indicator of deposit primacy?
-- [ ] Annual SOD market share
+- [ ] Annual FDIC Summary of Deposits market share
 - [x] 90-day onboarding activation rate
-- [ ] Account attrition last year
-- [ ] Total deposits at year end
+- [ ] Account attrition over the last year
+- [ ] Total deposits at the end of the year
 > **Why:** Activation milestones in the first 90 days predict whether accounts become primary.
 
 ### Q2
 What does OCC Bulletin 2017-43 address?
-- [ ] Deposit insurance limits
-- [x] Risk management principles for new, modified or expanded bank products and services
-- [ ] Overdraft fee caps
-- [ ] Interchange fees
+- [ ] Third-party risk management for bank vendors and fintech partners
+- [x] Risk management for new, modified or expanded products and services
+- [ ] Overdraft program management, fee practices and disclosures to customers
+- [ ] Compliance management systems for the consumer protection laws
 > **Why:** It sets expectations for oversight, due diligence, controls and monitoring of new and changed products.
 
 ### Q3
 A competitor's offer page cannot be loaded. What is the right way to record it?
-- [ ] Record "no offer."
-- [x] Record it as unverified, check the bank's primary checking page and other primary sources, and recheck before reporting.
-- [ ] Use an aggregator figure without labeling it.
-- [ ] Skip the competitor.
+- [ ] Record it as "no offer" until someone can load the page and read the terms.
+- [x] Mark it unverified, check primary sources and ask someone who can open it.
+- [ ] Use the aggregator figure, since aggregators track the same offers.
+- [ ] Leave the competitor out of the comparison until next quarter.
 > **Why:** Recording "no offer" without checking the primary source is a common, credibility-damaging error.
 
 ### Q4
 What should a post-launch review compare?
-- [ ] Launch-day volume against the marketing plan
-- [x] Actual results against the approved business case at set intervals (for example 90 days and 12 months), with issues and fixes
-- [ ] Only customer complaints
-- [ ] Competitor launches
+- [ ] Launch-day volume against the marketing plan and campaign targets
+- [x] Results against the approved business case, at 90 days and 12 months
+- [ ] Customer complaints and app ratings during the first month
+- [ ] Competitor responses to the launch over the first quarter
 > **Why:** Post-launch reviews close the loop on the business case and the risk assessment.
 
 ### Q5
 In the first 30 days of a new role, which is the best focus?
-- [ ] Launch a major lineup redesign.
-- [x] Listen, map products and stakeholders, get data access, and build a current-state scorecard.
-- [ ] Change all rates.
-- [ ] Hire a large team.
+- [ ] Launch a lineup redesign early to show momentum to leadership.
+- [x] Listen, map products and stakeholders, get data, build a scorecard.
+- [ ] Reprice the lineup first, since rates are the fastest lever to pull.
+- [ ] Hire the team first, so the work can start at full capacity.
 > **Why:** Credibility and good decisions come from understanding the current state first.
 
 ### Q6
 Which source gives you deposit market share by county?
-- [ ] UBPR
+- [ ] Uniform Bank Performance Report
 - [x] FDIC Summary of Deposits
-- [ ] FOMC statement
-- [ ] J.D. Power study
+- [ ] Call report Schedule RC-E
+- [ ] J.D. Power satisfaction study
 > **Why:** SOD reports branch-level deposits each June 30.
 
 ### Q7
-Which source would you use to estimate a bank's deposit market share in a specific county?
-- [ ] The holding company 10-Q
-- [ ] Call report Schedule RC-E
-- [x] The FDIC Summary of Deposits
-- [ ] The UBPR
-> **Why:** SOD reports deposits by branch as of June 30, which lets you build county and metro shares. Watch for main-office booking distortions.
+A bank's FDIC Summary of Deposits share in its headquarters county fell 9 points in a year, but its share counting branches only (excluding the main office) rose. What is the most likely explanation?
+- [ ] Customers in the county are leaving for competitors at a fast and rising pace.
+- [x] Balances booked at the main office moved, so branch share is the better read.
+- [ ] A competitor opened several new branches in the county and took share quickly.
+- [ ] Rising rates pulled deposits out of the county into money market funds.
+> **Why:** Main offices often carry corporate, public funds or acquired balances that are booked centrally and can move for reasons unrelated to local customers. When all-in and branch-only share point in different directions, read the branch-only figure for local competition and look into the main-office movement separately.
 
 ### Q8
 What does Schedule RC-O of the call report tell you that RC-E does not?
-- [ ] Deposits by branch
+- [ ] Deposits by branch location
 - [x] Estimated uninsured deposits
-- [ ] Average rates paid
-- [ ] Fee income by product
+- [ ] Average rates paid by product
+- [ ] Service charge income by type
 > **Why:** RC-O carries the estimated uninsured deposit figure, the key run-risk indicator after 2023.
 
 ## Simulation: Capstone: your first presentation to the executive team
