@@ -20,12 +20,19 @@ By the end of today you should be able to:
 
 Most banks set rates through a regular rate-setting forum chaired by Treasury or the CFO, typically linked to asset-liability management (ALM). Product's role is to bring the customer and competitive evidence: what balances will do at each price, what competitors are paying, which segments are at risk, and what the recommendation does to net interest income.
 
-**A good rate recommendation answers five questions:**
+**Start with question zero: what are we solving for, and what are the guardrails?** A rate move can optimize funding volume, spread and net interest income, mix toward noninterest-bearing money, primary households, fee income and cost to serve, or retention of at-risk balances. These pull against each other: chasing volume costs spread, and protecting spread risks runoff. Name one primary objective and state the others as limits, for example "grow core deposits $150 million, keep the cost of new money under the marginal cost of funds, and keep the noninterest-bearing share from falling."
+
+The objective is set in sequence, not at the pricing meeting:
+- **Enterprise plan:** Finance, Treasury and ALCO set the funding need and the net interest income target.
+- **Product charter:** each product gets its role in that plan (for example, checking for primacy and low-cost funding, money market to keep and grow affluent balances, CDs for targeted funding), agreed with stakeholders.
+- **Each pricing decision:** the recommendation opens with the objective and guardrails, so the debate is about how, not what.
+
+**Then a good rate recommendation answers five questions:**
 1. What balances do we expect to gain, keep or lose, by tier and segment?
 2. What is the cost, including repricing of existing balances (cannibalization)?
 3. How does the new rate compare with the marginal cost of funds?
 4. Where does it place us against the competitors that matter in our markets?
-5. How will we know in 30, 60 and 90 days whether it worked?
+5. How will we know in 30, 60 and 90 days whether it met the objective?
 
 ## Lesson 3.2: Rate architecture: the tools on the pricing shelf
 
