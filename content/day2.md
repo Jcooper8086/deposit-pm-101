@@ -114,7 +114,7 @@ When deposits fall short, banks fund with:
 
 Payback lands at about the end of year three. Two levers change the answer most: the **balance** the account brings (driven by direct deposit and primacy) and the **retention** after the bonus is paid. A bonus that attracts bonus-chasers who leave at month seven never pays back.
 
-**Promotional balances: the new-money test.** Industry research finds that promotions bring in roughly 25% new money, with the rest being the bank's own balances repriced (Curinos, March 2026, as summarized in prior project research). [S8] Always require new-money rules or measure net new balances, not gross promotional balances.
+**Promotional balances: the new-money test.** A common industry planning assumption is that promotions bring in only about 25% new money, with the rest being the bank's own balances repriced (Curinos, March 2026, based on its proprietary data; no period or sample is published, so treat it as a planning assumption rather than a measured fact). [S8] Always require new-money rules or measure net new balances, not gross promotional balances.
 
 ## Questions a deposit leader must answer
 
@@ -231,4 +231,4 @@ Deposit leaders earn credibility with Finance by bringing behavior-level evidenc
 - [S5] Federal Reserve Bank of St. Louis, "Higher Deposit Costs Continue to Challenge Banks," Sept 2024. https://www.stlouisfed.org/on-the-economy/2024/sep/higher-deposit-costs-continue-challenge-banks
 - [S6] 12 CFR 249.32, Liquidity Coverage Ratio outflow amounts (Federal Reserve). https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-249/subpart-D/section-249.32
 - [S7] 12 CFR 337.6, brokered deposits and reciprocal deposit exception. https://www.ecfr.gov/current/title-12/chapter-III/subchapter-B/part-337/section-337.6
-- [S8] Curinos, "The End of Deposit Inertia?" (Brian Buckingham, Mar 2026), as cited in project switching research; verify against the Curinos original before quoting externally. https://curinos.com/our-insights/
+- [S8] Curinos, "The End of Deposit Inertia?" (Brian Buckingham, Mar 22, 2026). Wording confirmed against the original ("promotions typically capture just 25% in new money"); based on proprietary data with no period or sample published. https://curinos.com/our-insights/

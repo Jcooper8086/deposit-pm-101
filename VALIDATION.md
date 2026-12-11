@@ -64,6 +64,12 @@ Jonathan's Day 1 feedback: the right answer was usually the longest, most detail
 - Correct answers and explanations are unchanged except for those four.
 - tools/build_course.py now fails the build if a correct option is more than 15% longer than every wrong one, or if the correct option is the longest in more than 35% of questions.
 
+## Source validation by Competitive Intel (Dec 11)
+- Day 1 [S12]: read directly on jdpower.com (2026 Millennial and Gen Z Checking Satisfaction Study, Sept 29, 2026, 23,386 adults): 67% of new primary checking accounts. Grade A; the secondhand hedge is removed for the 67%.
+- Day 3 [S5]: Curinos affluent rate switching is "about a third," from an unnamed survey (Grade C). The course and quiz no longer cite 38%.
+- Day 2 [S8] and Day 5: Curinos 25% new money wording is confirmed but rests on proprietary data (Grade C), so it is now presented as a planning assumption.
+- Confirmed as written: J.D. Power 2026 retail figures (A); Curinos 6.6%, 57%, 58% and 30%, top 70+ markets, 2024 survey (B); SHED overdraft 15/16/5% (A); ABA trust 45% vs 9% (B).
+
 ## Open items
 - Two Day 1 segment figures are secondary: the J.D. Power mobile benchmark (via eMarketer) and the Gen Z/Millennial share of new checking openings (J.D. Power, as cited in project research). Labeled in the text.
 - Curinos figures marked "as cited in project research" (25% new money; 38% affluent) come from project research and should be checked against the Curinos originals before quoting externally.

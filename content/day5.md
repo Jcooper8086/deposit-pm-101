@@ -139,7 +139,7 @@ Fraud and disputes are the moments that most test trust. In the Federal Reserve'
 
 **Payback formula.** Payback months = customer acquisition cost / monthly contribution of the account. A $390 CAC with $13.40 a month of contribution ($161 a year, Day 2) pays back in about 29 months, **if every account stays and every dollar is new**. That is the best case.
 
-**Payback with retention.** Run it again with the accounts you actually keep. If 45% of a cohort is gone by month nine (as in this day's simulation), the surviving 55% must carry the whole $390 per opened account: about $709 of acquisition cost per retained account, or roughly 53 months at $13.40, and longer still because promotions bring in only part new money (about 25% in Curinos research, as cited in project research). Retention after month seven is what decides whether the bonus works.
+**Payback with retention.** Run it again with the accounts you actually keep. If 45% of a cohort is gone by month nine (as in this day's simulation), the surviving 55% must carry the whole $390 per opened account: about $709 of acquisition cost per retained account, or roughly 53 months at $13.40, and longer still because promotions bring in only part new money (about 25% as a common Curinos planning assumption). Retention after month seven is what decides whether the bonus works.
 
 **A second decision rule.** Many banks also test spend against a return bar, for example **$2 of contribution back for every $1 spent** over a set horizon. Payback tells you when; the return bar tells you whether it was worth doing. Show both.
 

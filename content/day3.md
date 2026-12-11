@@ -96,7 +96,7 @@ Exception pricing lets bankers offer above-board rates to win or keep large rela
 
 ## Lesson 3.7: Price elasticity and testing
 
-Deposit elasticity is not uniform. Small balances barely move with rate; large balances move a lot. Affluent customers are less rate-driven than you might expect: only 38% say they would switch for a higher rate (Curinos, 2025, as cited in prior project research). [S5] Test rather than assume:
+Deposit elasticity is not uniform. Small balances barely move with rate; large balances move a lot. Affluent customers are less rate-driven than you might expect: Curinos reports that only about a third of affluent customers (over 35, earning $100,000 or more) would switch for a higher rate (2025; the survey is not named, so treat it as directional). [S5] Test rather than assume:
 
 - **Market tests**: offer different rates in matched markets and compare net new balances.
 - **Offer tests**: different promotional constructs (rate vs bonus vs relationship rate) by segment.
@@ -163,10 +163,10 @@ Why might a bank run a 13-month CD special instead of raising its 12-month rate?
 ### Q7
 Which statement about affluent customers and rate is best supported by research?
 - [ ] Most affluent customers say they would switch for a higher savings rate.
-- [x] About 38% would switch for rate; for most, relationship matters more.
+- [x] About a third would switch for rate; for most, relationship matters more.
 - [ ] Affluent customers rarely move money for rate; they move for advice.
 - [ ] Rate matters equally across segments, so affluent need no special case.
-> **Why:** Curinos found 38% of affluent customers would switch for a higher rate. Rate matters for a meaningful minority and for large balances, so price selectively.
+> **Why:** Curinos reports that only about a third of affluent customers would switch for a higher rate. Rate matters for a meaningful minority and for large balances, so price selectively.
 
 ## Simulation: The competitor special
 
@@ -206,4 +206,4 @@ The pattern: size the exposure, target the at-risk balances with relationship-ba
 - [S2] FDIC National Rate: Savings (SNDR), November 2026, via FRED. https://fred.stlouisfed.org/series/SNDR
 - [S3] FDIC, National Rates and Rate Caps. https://www.fdic.gov/resources/bankers/national-rates/
 - [S4] 12 CFR 337.6 (brokered deposits) and 337.7 (interest rate restrictions). https://www.ecfr.gov/current/title-12/chapter-III/subchapter-B/part-337/section-337.7
-- [S5] Curinos, "Attract the Affluent? It Takes More than Rate" (Michael McCaw, 2025), citing the 2024 Curinos Segmentation Survey, as cited in project switching research; verify against the original. https://curinos.com/our-insights/
+- [S5] Curinos, "Attract the Affluent? It Takes More than Rate" (Michael McCaw, Mar 16, 2025). The affluent rate-switching share comes from an unnamed Curinos survey (affluent = over 35, earning $100,000 or more); only the 54% figure for high earners not yet rich is tied to the 2024 Curinos Segmentation Survey. https://curinos.com/our-insights/
