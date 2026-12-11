@@ -552,11 +552,14 @@
       return fetch("api/sync/" + path, { method: method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, keepalive: method === "PUT" })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Sync failed."); return j; }); });
     }
+    function visible(st) { // what the learner can see; timestamps alone never count as a change
+      var c = Object.assign({}, st); delete c.lastVisit; delete c.stamps; delete c.started; return JSON.stringify(c);
+    }
     function apply(remote) {
-      var before = JSON.stringify(state);
+      var before = visible(state);
       state = Object.assign(blank(), window.mergeProgress(state, remote || {}));
       save(true);
-      return before !== JSON.stringify(state);
+      return before !== visible(state);
     }
     function run(force) {
       if (!cfg.code || busy || !hosted || !navigator.onLine) { refreshStatus(); return Promise.resolve(); }
@@ -644,7 +647,16 @@
   })();
 
   // ---------- router ----------
+  function keepView(render) { // re-render without collapsing open sections or moving the page
+    var keyOf = function (d, i) { return d.getAttribute("data-askkey") || ("i" + i); };
+    var open = {}, y = window.scrollY;
+    app.querySelectorAll("details").forEach(function (d, i) { open[keyOf(d, i)] = d.open; });
+    render();
+    app.querySelectorAll("details").forEach(function (d, i) { var k = keyOf(d, i); if (k in open) d.open = open[k]; });
+    window.scrollTo(0, y);
+  }
   function route(fromSync) {
+    if (fromSync === true && !route.inner) { route.inner = true; try { keepView(function () { route("sync"); }); } finally { route.inner = false; } return; }
     var hash = location.hash.replace(/^#\/?/, "");
     var parts = hash.split("/");
     setNav(parts[0]);
