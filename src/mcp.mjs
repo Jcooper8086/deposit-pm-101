@@ -171,7 +171,7 @@ async function dispatch(m, getCourse, code, store) {
     if (!ans) return rpcResult(m.id, text("The answer is empty.", true));
     q.a = ans.slice(0, 20000); q.answeredAt = now; q.answeredBy = "claude";
     state.stamps["questions/" + q.id] = now;
-    await store.write(code, state);
+    await store.write(code, state, [q.id]);
     return rpcResult(m.id, text("Saved. The answer will appear under that lesson and in My questions the next time the app syncs (it syncs when opened)."));
   }
   if (name === "save_question") {
@@ -182,7 +182,7 @@ async function dispatch(m, getCourse, code, store) {
     state.questions[id] = { id, kind: "question", day: d ? String(d.id) : null, lesson: f ? f.idx : null, lessonTitle: f ? f.l.title : (d ? d.title : ""),
       q: qtext.slice(0, 4000), a: String(a.answer || "").trim().slice(0, 20000), askedAt: now, answeredAt: a.answer ? now : 0, answeredBy: a.answer ? "claude" : undefined, source: "claude" };
     state.stamps["questions/" + id] = now;
-    await store.write(code, state);
+    await store.write(code, state, [id]);
     return rpcResult(m.id, text("Saved to My questions" + (f ? " under " + f.l.title : "") + "."));
   }
   return rpcError(m.id, -32601, "Unhandled tool");

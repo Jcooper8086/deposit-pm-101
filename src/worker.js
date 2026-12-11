@@ -15,9 +15,18 @@ function json(body, status = 200) {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" }
   });
 }
-async function keyFor(code) {
+async function keyFor(code, prefix = "p:") {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("dpm101:" + code));
-  return "p:" + [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+  return prefix + [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+// Answers saved through the connector live in their own key ("a:"), which only the
+// connector writes. Workers KV is eventually consistent, so an app sync that read an
+// older copy of the progress record could otherwise overwrite a fresh answer. Every
+// read lays the answers key over the progress record, so a saved answer can't be lost.
+async function readAnswers(env, code) { return (await env.SYNC.get(await keyFor(code, "a:"), "json")) || { questions: {} }; }
+function overlay(state, side) {
+  if (!side || !side.questions || !Object.keys(side.questions).length) return state;
+  return mergeProgress(state || {}, { v: 1, questions: side.questions, stamps: {} });
 }
 function newCode() {
   const bytes = crypto.getRandomValues(new Uint8Array(12));
@@ -49,11 +58,16 @@ export default {
           const t = await r.text();
           return JSON.parse(t.replace(/^\s*window\.COURSE_DATA\s*=\s*/, "").replace(/;\s*$/, ""));
         },
-        read: async c => env.SYNC.get(await keyFor(c), "json"),
-        write: async (c, state) => {
-          const key = await keyFor(c), cur = await env.SYNC.get(key, "json");
-          const merged = cur && cur.state ? mergeProgress(cur.state, state) : mergeProgress(state, {});
-          await env.SYNC.put(key, JSON.stringify({ state: merged, updatedAt: Date.now() }));
+        read: async c => {
+          const rec = await env.SYNC.get(await keyFor(c), "json");
+          return rec ? Object.assign({}, rec, { state: overlay(rec.state, await readAnswers(env, c)) }) : rec;
+        },
+        // the connector only ever writes the questions it changed, to the answers key
+        write: async (c, state, ids) => {
+          const key = await keyFor(c, "a:"), side = (await env.SYNC.get(key, "json")) || { questions: {} };
+          for (const id of ids || []) if (state.questions && state.questions[id]) side.questions[id] = state.questions[id];
+          side.updatedAt = Date.now();
+          await env.SYNC.put(key, JSON.stringify(side));
         }
       };
       return handleMcp(request, env, code, store);
@@ -80,7 +94,7 @@ export default {
     const stored = await env.SYNC.get(key, "json");
     if (!stored) return json({ error: "No progress is saved under that code." }, 404);
 
-    if (request.method === "GET") return json({ state: stored.state, updatedAt: stored.updatedAt });
+    if (request.method === "GET") return json({ state: overlay(stored.state, await readAnswers(env, code)), updatedAt: stored.updatedAt });
 
     if (request.method === "PUT") {
       const len = Number(request.headers.get("content-length") || 0);
@@ -93,7 +107,7 @@ export default {
       const merged = stored.state ? mergeProgress(stored.state, incoming) : mergeProgress(incoming, {});
       const updatedAt = Date.now();
       await env.SYNC.put(key, JSON.stringify({ state: merged, updatedAt }));
-      return json({ state: merged, updatedAt });
+      return json({ state: overlay(merged, await readAnswers(env, code)), updatedAt });
     }
     return json({ error: "Method not allowed." }, 405);
   }
