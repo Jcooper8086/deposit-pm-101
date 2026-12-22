@@ -63,6 +63,8 @@ A scorecard should fit on one page and tell leadership whether the product is gr
 - Compare like for like (same balance, same customer profile).
 - Turn observations into a "so what": what it means for our customers, economics and response.
 
+**Know your right to win.** National banks reach 19% unaided awareness in markets where they have no branches, while the average regional bank reaches 11% in markets where it does (Curinos 2025 U.S. Shopper Study, cited Dec 2026). [S6] A branch network alone no longer guarantees consideration; track awareness and consideration by market alongside share.
+
 **Peer financial analysis.** For each peer, track deposit growth, mix (NIB share, CDs), cost of interest-bearing and total deposits, loan-to-deposit ratio and uninsured share. Rank yourself. This is the fastest way to show leadership where you stand.
 
 ## Lesson 7.3: Reading the deposit lines like an analyst
@@ -123,6 +125,8 @@ A product function works through influence. Build the rhythm deliberately.
 | **Executive update** | Results, decisions needed, risks | Executive sponsors | Quarterly |
 
 **Stakeholder map.** For each partner (Finance and Treasury, retail and business lines, marketing, digital and technology, operations, Compliance and risk, sales enablement, CX), know: what they need from product, what product needs from them, and how success is measured on both sides.
+
+**One goal across teams.** Marketing is often measured on cost per acquisition, product on funded accounts, pricing on cost of funds and retention on churn. Each can make a locally right decision that destroys enterprise value, and Curinos warns that giving each team its own AI agent would automate those conflicts rather than resolve them (Jun and Dec 2026). [S6] [S7] The fix is one customer-level view and one bank-level goal that every routine measures against, for example retained deposit dollars and primary relationships valued at the transfer price. Only about 1 in 10 institutions hit 3% growth in both customers and deposits in 2025 (Curinos, Mar 2026), so the shared goal also has to be realistic. [S8]
 
 **Communication.** One page per decision: the problem, options, recommendation, economics, risks and the ask. Leaders read the first paragraph; make it count.
 
@@ -218,6 +222,14 @@ What does Schedule RC-O of the call report tell you that RC-E does not?
 - [ ] Service charge income by type
 > **Why:** RC-O carries the estimated uninsured deposit figure, the key run-risk indicator after 2023.
 
+### Q9
+Marketing is measured on cost per account, product on funded accounts and pricing on cost of funds. What is the main risk?
+- [ ] Each team will ask for a larger budget to reach its own target next year
+- [x] Each team hits its own number while the bank's overall result gets worse
+- [ ] Executives will receive three scorecards that use three different formats
+- [ ] Finance will struggle to tie each team's results to the general ledger
+> **Why:** Locally right decisions can destroy enterprise value. One customer-level view and one bank-level goal, such as retained deposit dollars at the transfer price, keeps every team pulling the same way.
+
 ## Simulation: Capstone: your first presentation to the executive team
 
 **Situation.** You are 60 days into the role. The executive team gives you 20 minutes. Facts: deposits grew 2% while loans grew 6%; noninterest-bearing balances were flat; the loan-to-deposit ratio is 91%; one entry checking product takes most new accounts; there is no consumer checking acquisition offer while most large competitors in its markets advertise one; business operating account penetration of borrowers is unknown; product decisions are made by many groups with no single owner.
@@ -259,3 +271,6 @@ The capstone tests whether you can connect funding economics, product design, ac
 - [S3] OCC Bulletin 2017-43, "New, Modified, or Expanded Bank Products and Services: Risk Management Principles," Oct 20, 2017. https://www.occ.gov/news-issuances/bulletins/2017/bulletin-2017-43.html
 - [S5] 12 CFR 337.6, brokered deposits and the reciprocal deposit exception (Economic Growth, Regulatory Relief, and Consumer Protection Act of 2018, Section 202). https://www.ecfr.gov/current/title-12/chapter-III/subchapter-B/part-337/section-337.6
 - [S4] Federal Reserve, FDIC and OCC, "Interagency Guidance on Third-Party Relationships: Risk Management," June 2023. https://www.federalregister.gov/documents/2023/06/09/2023-12340/interagency-guidance-on-third-party-relationships-risk-management
+- [S6] Curinos, "Who Wins the Next Deposit Dollar? 7 Takeaways" (Curinos Perspectives summary of the December 9, 2026 year-end webinar hosted by CEO Sid Singh), Dec 10, 2026. Curinos data unless noted; vendor research, so treat its case results as direction, not benchmarks. https://www.curinos.com/insights/curinos-perspective-who-wins-next-deposit-dollar-7-takeaways
+- [S7] Curinos, "2026 Retail Deposit Optimizer Executive Forum: 5 Takeaways," Jun 8, 2026. https://www.curinos.com/insights/curinos-perspective-2026-retail-deposit-optimizer-forum-5-takeaways
+- [S8] Curinos, "Efficient Customer Acquisition Isn't a Marketing Problem: 5 Takeaways" (webinar with the Consumer Bankers Association), Mar 26, 2026. https://www.curinos.com/insights/curinos-perspective-efficient-customer-acquisition-marketing-problem-5-takeaways

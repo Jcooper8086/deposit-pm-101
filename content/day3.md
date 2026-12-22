@@ -74,6 +74,8 @@ CDs are the most rate-sensitive product, but they give you control: you know exa
 - **Maturity calendar.** Know the balances maturing each month for the next 12 months and the rates they carry. A CD special run 13 months ago creates a renewal cliff now.
 - **Retention at maturity.** Track the share of maturing balances renewed, moved to another product at the bank, or withdrawn. The renewal offer and the banker conversation in the 30 days before maturity drive this.
 - **Term structure.** In a falling-rate outlook, customers want to lock in longer terms and banks prefer shorter ones. In a rising outlook, the reverse. Price the curve to steer, rather than chasing the top of each term.
+- **Size of the wave.** Curinos estimated about $1.6 trillion of CDs would mature at traditional institutions during 2026, with the industry peak in the first quarter (Dec 2025), and about $1.7 trillion of consumer CDs maturing in the 12 months after June 2026. [S6] [S7] The renewal conversation is now a standing routine, not a one-time project.
+- **What the growth leaders did.** At its June 2026 forum, Curinos reported the fastest-growing banks kept CD rates higher than peers, and banks that cut savings rates more than CD rates outgrew the industry. [S7] Rate-led acquisition still carries a cost: Curinos measures 64% higher churn over five years for rate-led customers. [S9]
 - **Disclosure timing.** Regulation DD requires advance notice before an automatically renewing CD matures: for terms longer than one month, the notice goes out at least 30 calendar days before maturity (or 20 days before the end of a grace period of at least 5 days). Terms longer than one year require full disclosures with the notice. [S1]
 
 **Example.** $300 million of 13-month CDs at 4.50% mature next quarter. Your standard 12-month rate is 3.60%. If you renew 70% at 3.60%, interest cost on the renewed $210 million drops by $1.89 million a year (0.90% x $210 million). If you lose 30% ($90 million) and replace it with FHLB at 4.00%, the cost on that piece rises by $0.36 million a year (0.40% x $90 million) compared with keeping it at 3.60%. The question is how much a higher renewal rate would improve retention, and whether that is cheaper than wholesale replacement.
@@ -108,6 +110,7 @@ Deposit elasticity is not uniform. Small balances barely move with rate; large b
 - **Market tests**: offer different rates in matched markets and compare net new balances.
 - **Offer tests**: different promotional constructs (rate vs bonus vs relationship rate) by segment.
 - **Hold-out groups**: keep a control group at the standard rate to measure true lift and cannibalization.
+- **Geographic tests**: Curinos found maximum posted CD rates (tiers under $100,000) vary by 30 basis points or more across states, yet only 36% of traditional banks price differently by geography. Direct banks that differentiated grew balances 7% over 12 months while those that didn't shrank 0.5%, with weighted rates only about 6 basis points apart (July 2026 rate data, reported December 2026). [S8] Precision, not a higher rate everywhere, drove the difference.
 
 ## Questions a deposit leader must answer
 
@@ -175,6 +178,14 @@ Which statement about affluent customers and rate is best supported by research?
 - [ ] Rate matters equally across segments, so affluent need no special case.
 > **Why:** Curinos reports that only about a third of affluent customers would switch for a higher rate. Rate matters for a meaningful minority and for large balances, so price selectively.
 
+### Q8
+Your bank posts one CD rate across a six-state footprint. What does the recent evidence suggest you test first?
+- [ ] One higher rate everywhere, set to match the top competitor in each state
+- [x] Market-level rates where competitor pricing differs, against control markets
+- [ ] Dropping CD specials, since CD balances behave the same in every market
+- [ ] A shorter term at the same rate, to lower interest cost without a new notice
+> **Why:** Curinos found posted CD rates vary 30 basis points or more across states, but only 36% of traditional banks price by geography. Direct banks that did grew balances 7% against a 0.5% decline, with weighted rates only about 6 basis points apart.
+
 ## Simulation: The competitor special
 
 **Situation (illustrative rates).** A large competitor launches a 4.25% 9-month CD and a 3.75% money market rate for new money above $25,000 across your two biggest metro markets. Your branches report customers asking about it. Your standard 12-month CD is 3.60% and your top money market tier pays 3.00%. Your marginal cost of funds (FHLB 12-month) is 4.00%. Your loan-to-deposit ratio is 92%.
@@ -214,3 +225,7 @@ The pattern: size the exposure, target the at-risk balances with relationship-ba
 - [S3] FDIC, National Rates and Rate Caps. https://www.fdic.gov/resources/bankers/national-rates/
 - [S4] 12 CFR 337.6 (brokered deposits) and 337.7 (interest rate restrictions). https://www.ecfr.gov/current/title-12/chapter-III/subchapter-B/part-337/section-337.7
 - [S5] Curinos, "Attract the Affluent? It Takes More than Rate" (Michael McCaw, Mar 16, 2025). The affluent rate-switching share comes from an unnamed Curinos survey (affluent = over 35, earning $100,000 or more); only the 54% figure for high earners not yet rich is tied to the 2024 Curinos Segmentation Survey. https://curinos.com/our-insights/
+- [S6] Curinos, "Expectations for 2026: CDs Remain Here to Stay" (Andrew Jiang), Dec 17, 2025. https://www.curinos.com/insights/according-to-the-data-expectations-2026-cd-remain
+- [S7] Curinos, "2026 Retail Deposit Optimizer Executive Forum: 5 Takeaways," Jun 8, 2026. https://www.curinos.com/insights/curinos-perspective-2026-retail-deposit-optimizer-forum-5-takeaways
+- [S8] Curinos, "Who Wins the Next Deposit Dollar? 7 Takeaways" (Curinos Perspectives summary of the December 9, 2026 year-end webinar hosted by CEO Sid Singh), Dec 10, 2026. Curinos data unless noted; vendor research, so treat its case results as direction, not benchmarks. https://www.curinos.com/insights/curinos-perspective-who-wins-next-deposit-dollar-7-takeaways
+- [S9] Curinos, "Meeting the Growth Challenge Requires Precision Over Volume" (Curinos Perspectives white paper), Jul 15, 2026. Curinos data; case studies are vendor-reported. https://www.curinos.com/insights/curinos-perspective-meeting-growth-challenge-requires-precision-over-volume

@@ -31,7 +31,10 @@ The evidence points to quiet, gradual switching rather than dramatic account clo
 | Customers spread their money | The average customer holds three deposit accounts at different institutions | J.D. Power 2026 [S2] |
 | Primary account share of wallet | Consumers allocate about 57% of their deposits to their primary checking account | Curinos, Mar 2025 [S1] |
 | Where switchers go | Digital players capture 58% of primary-bank switchers each year; about 30% of switchers will not choose a primary bank without a physical presence | Curinos, Mar 2025 [S1]. Large-metro evidence: in smaller markets, check local deposit share data before assuming the competitor is digital |
-| Where the account is opened matters | About 75% of branch-acquired relationships remain after 12 months, against 41% of digitally acquired ones | Curinos Digital Benchmarking, May 2026 [S11] |
+| Where the account is opened matters | About 75% of branch-acquired relationships remain after 12 months, against 41% of digitally acquired ones. After two years, digital accounts hold 27% of the balances of branch-opened ones (July 2026; a May 2026 Curinos piece gave 35%, so quote it as a range) | Curinos Digital Benchmarking, May 2026 [S11]; Curinos white paper, Jul 2026 [S18] |
+| Growth comes from the existing book | About three-quarters of annual retail deposit growth comes from existing customers | Curinos, Jul and Dec 2026 [S18] [S19] |
+| Even the primary bank misses most savings | Primary banks hold only about 49% of their customers' savings (a different measure from the 57% of deposits above) | Curinos, Dec 2026 [S19] |
+| Wallets are fragmenting | About half of 2024 switchers had four or more banking relationships, up from 7% in 2019 | Curinos U.S. Shopper Study, cited Mar and Dec 2026 [S19] |
 | Most new accounts are not primary | 47% of new checking accounts in Q3 2026 were secondary; 27% replaced a primary account | J.D. Power Signals, Q3 2026, as reported by eMarketer (secondhand) [S12] |
 | Life events trigger switching | Among people who had the event: changed jobs, 24% to 37% switched primary bank by generation; married, 32% of Millennials; became a parent, 25% to 30% | Rivel Banking Research, "Banking on Life," Apr 2025 (sample not stated; medium-low confidence) [S13] |
 
@@ -141,6 +144,8 @@ Fraud and disputes are the moments that most test trust. In the Federal Reserve'
 
 **Payback with retention.** Run it again with the accounts you actually keep. If 45% of a cohort is gone by month nine (as in this day's simulation), the surviving 55% must carry the whole $390 per opened account: about $709 of acquisition cost per retained account, or roughly 53 months at $13.40, and longer still because promotions bring in only part new money (about 25% as a common Curinos planning assumption). Retention after month seven is what decides whether the bonus works.
 
+**Targeting and channel decide deposit quality.** Curinos estimates the average checking account costs $559 to acquire while fewer than 1% of prospects bring meaningful balances. In a vendor-reported test at a regional bank (about $60 billion in assets, four-month matched control), prospects ranked by expected value rather than likelihood to respond held $13,800 on average at 120 days against $9,600 for the control, 44% more, with 82% to 83% retention. [S18] [S19] Channel matters too: digital display costs about $350 per acquisition and direct mail about $680, but at equal spend direct mail produced 34% more retained balances after 12 months, because it routes customers to branch-assisted onboarding where relationships stick. [S20]
+
 **A second decision rule.** Many banks also test spend against a return bar, for example **$2 of contribution back for every $1 spent** over a set horizon. Payback tells you when; the return bar tells you whether it was worth doing. Show both.
 
 ## Lesson 5.7: Onboarding: the first 90 days
@@ -193,6 +198,8 @@ Define it once, write it down, and measure it the same way every month. One exam
 - **Fix the service failures that trigger moves**: J.D. Power ranks trust first among satisfaction drivers, and problem resolution scores at midsize banks fell 27 points to 548 in its 2026 study (vs 2024) while national banks rose to 587. [S2]
 - **Relationship pricing** that rewards households for keeping more with you.
 - **Exit interviews and closure-reason data** turned into a monthly action list.
+- **Win the held-away balances.** Existing customers supply about three-quarters of annual deposit growth, and primary banks hold only about 49% of their customers' savings. [S19] In a vendor-reported case, a digital bank with more than $100 billion in assets added over $1.6 billion of incremental balances at a 20-basis-point total cost of funds, with no promotional rates, measured against a 10% holdout group. [S18] [S19] The lesson that transfers: target existing customers with held-away money, and always keep a holdout so the lift is provably incremental.
+- **Automate the saving habit.** Curinos found automatic transfers in nearly two-thirds of fintech checking apps, a quarter of national banks', 11% of super regionals' and credit unions', 3% of regionals' and none of community banks' (Oct 2026). [S21] For a regional or community bank this is a visible, low-cost feature gap that supports savings capture and primacy.
 
 ## Lesson 5.10: Winning the paycheck
 
@@ -334,6 +341,14 @@ Why is "direct deposit set up" a weak success measure for a paycheck-acquisition
 - [ ] Setups are hard to see, since payroll providers don't report them to banks.
 > **Why:** With 92.7% of workers already on direct deposit and 47% of new checking accounts secondary, the question is whether the bank became primary, which shows up in balances and behavior over time.
 
+### Q13
+You have budget for one growth play next year. Which play does the recent Curinos evidence on where growth comes from support most?
+- [ ] A larger direct deposit bonus for new-to-bank customers in all markets
+- [x] A held-away savings program for current households, with a holdout group
+- [ ] A higher posted savings rate for every customer, both new and existing
+- [ ] A digital display campaign aimed at prospects most likely to respond
+> **Why:** About three-quarters of annual deposit growth comes from existing customers, and even primary banks hold only about 49% of their customers' savings. The holdout proves the lift is incremental rather than repriced balances.
+
 ## Simulation: The bonus that looked great
 
 **Situation.** Last year your bank ran a $400 checking bonus requiring $1,000 of direct deposits within 60 days. It opened 12,000 accounts, double the target. Marketing calls it the best campaign in years. You pull the 12-month cohort data: 45% of accounts closed or went dormant by month nine; median balance of the survivors is $1,800; 30% of "direct deposits" were one-time transfers from another bank.
@@ -394,3 +409,7 @@ Acquisition success is measured at 12 months, not at account opening. Pay for th
 - [S15] Pinwheel and Digital Banking Report, "Power of Primacy" (vendor-sponsored; 200 bank and credit union executives), PR Newswire, Mar 15, 2024. https://prnewswire.com/news-releases/pinwheels-power-of-primacy-report-finds-banks-fail-to-achieve-account-primacy-by-wasting-resources-on-account-opening-incentives-302090469.html
 - [S16] eMarketer, on Truist's direct deposit switching tool. https://www.emarketer.com/content/truist-direct-deposit-switching-instant-loyalty
 - [S17] NPR, "Get a Social Security Check? Treasury Says It's Time to Go Electronic," Feb 19, 2013. https://www.npr.org/2013/02/19/171915901/get-a-social-security-check-treasury-says-its-time-to-go-electronic
+- [S18] Curinos, "Meeting the Growth Challenge Requires Precision Over Volume" (Curinos Perspectives white paper), Jul 15, 2026. Curinos data; case studies are vendor-reported. https://www.curinos.com/insights/curinos-perspective-meeting-growth-challenge-requires-precision-over-volume
+- [S19] Curinos, "Who Wins the Next Deposit Dollar? 7 Takeaways" (Curinos Perspectives summary of the December 9, 2026 year-end webinar hosted by CEO Sid Singh), Dec 10, 2026. Curinos data unless noted; vendor research, so treat its case results as direction, not benchmarks. https://www.curinos.com/insights/curinos-perspective-who-wins-next-deposit-dollar-7-takeaways
+- [S20] Curinos, "Getting Acquisition Right Means Precision Over Volume," Aug 11, 2026 (assumes an 80/20 digital/branch origination mix for display and 20/80 for mail). https://www.curinos.com/insights/according-to-the-data-getting-acquisition-right-means-precision-over-volume
+- [S21] Curinos, "Automated Savings Reduces Friction, Drives Deposits" (Michael McCaw), Oct 15, 2026, Curinos Digital Banking Analyzer. https://www.curinos.com/insights/according-to-the-data-automated-savings-reduces-friction-drives-deposits

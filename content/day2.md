@@ -114,7 +114,11 @@ When deposits fall short, banks fund with:
 
 Payback lands at about the end of year three. Two levers change the answer most: the **balance** the account brings (driven by direct deposit and primacy) and the **retention** after the bonus is paid. A bonus that attracts bonus-chasers who leave at month seven never pays back.
 
-**Promotional balances: the new-money test.** A common industry planning assumption is that promotions bring in only about 25% new money, with the rest being the bank's own balances repriced (Curinos, March 2026, based on its proprietary data; no period or sample is published, so treat it as a planning assumption rather than a measured fact). [S8] Always require new-money rules or measure net new balances, not gross promotional balances.
+**Promotional balances: the new-money test.** A common industry planning assumption is that promotions bring in only about 25% new money, with the rest being the bank's own balances repriced (Curinos, March 2026, based on its proprietary data; no period or sample is published, so treat it as a planning assumption rather than a measured fact). [S8] Always require new-money rules or measure net new balances, not gross promotional balances. Curinos repeated the same 25% figure in its July 2026 white paper (75% shifted from lower-rate accounts in the existing book). [S9]
+
+**Cost per account vs cost per deposit dollar.** Curinos reports the cost to acquire a checking customer doubled from 2018 to 2025, to $559. Only about 6% of people switch checking providers each year and about 15% of those bring more than $10,000, so roughly 1% of prospects carry meaningful deposits. [S9] [S12] Cost per account rewards opening accounts; cost per retained deposit dollar rewards funding them. In one vendor-reported case, an unnamed West Coast bank that changed its campaign measure from cost per acquisition to cost of a deposit dollar got 130% more deposit volume for the same spend (Curinos, Nov 2026). [S10] A single vendor case is direction, not a benchmark; the habit to take from it is to set the measure before the campaign.
+
+**Retention is worth more than acquisition, dollar for dollar.** Curinos reports banks lose an average of $8,600 in checking balances when a customer leaves, against $6,300 on a newly acquired checking account, and estimates every $1 billion of lost deposits adds about $11 million of replacement cost (Jan 2026; the industry data behind the balance figures is not named). [S11] Its July 2026 white paper puts the cost of replacing a lost customer at up to 4 times the cost of keeping one. [S9]
 
 ## Questions a deposit leader must answer
 
@@ -190,6 +194,14 @@ What is the single most useful question to ask Finance about FTP in your first w
 - [ ] What FTP rate will each product be measured against in next year's plan?
 > **Why:** It surfaces whether the value signals you will manage to are current, and invites a working relationship with Treasury instead of a turf fight.
 
+### Q9
+Two campaigns report $250 and $450 per account opened. Before backing the cheaper one, what should you ask for?
+- [ ] The response rate for each campaign, broken out by channel and market
+- [x] Deposit balances still on the books at 12 months per dollar spent
+- [ ] Accounts each campaign opened against the target set in the plan
+- [ ] The bonus paid per account and the share of accounts that earned it
+> **Why:** Cost per account rewards opening accounts, and Curinos estimates only about 1% of prospects bring meaningful deposits. Retained deposit dollars per dollar spent is the measure that ties marketing spend to funding value.
+
 ## Simulation: The CFO wants a beta answer
 
 **Situation.** It is two weeks before budget lock. Market consensus expects two 25-basis-point cuts next year. Finance has assumed a 45% beta on all interest-bearing deposits. Your money market and CD books are 60% of interest-bearing balances; checking and savings are 40%. You know CD betas run high and checking betas run low.
@@ -232,3 +244,7 @@ Deposit leaders earn credibility with Finance by bringing behavior-level evidenc
 - [S6] 12 CFR 249.32, Liquidity Coverage Ratio outflow amounts (Federal Reserve). https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-249/subpart-D/section-249.32
 - [S7] 12 CFR 337.6, brokered deposits and reciprocal deposit exception. https://www.ecfr.gov/current/title-12/chapter-III/subchapter-B/part-337/section-337.6
 - [S8] Curinos, "The End of Deposit Inertia?" (Brian Buckingham, Mar 22, 2026). Wording confirmed against the original ("promotions typically capture just 25% in new money"); based on proprietary data with no period or sample published. https://curinos.com/our-insights/
+- [S9] Curinos, "Meeting the Growth Challenge Requires Precision Over Volume" (Curinos Perspectives white paper), Jul 15, 2026. Curinos data; case studies are vendor-reported. https://www.curinos.com/insights/curinos-perspective-meeting-growth-challenge-requires-precision-over-volume
+- [S10] Curinos, "Acquiring Deposits, Not Just Accounts: A 130% Increase in Deposit Volume for the Same Spend" (Olly Downs), Nov 19, 2026. One unnamed institution; vendor-reported. https://www.curinos.com/insights/curinos-perspective-acquiring-deposits-not-just-accounts-increase-deposit-volume-same-spend
+- [S11] Curinos, "With Deposit Growth Flat, Retention is Your Hidden Profit Center" (Peter Serene), Jan 21, 2026. https://www.curinos.com/insights/according-to-the-data-deposit-growth-flat-retention-hidden-profit-center
+- [S12] Curinos, "Who Wins the Next Deposit Dollar? 7 Takeaways" (Curinos Perspectives summary of the December 9, 2026 year-end webinar hosted by CEO Sid Singh), Dec 10, 2026. Curinos data unless noted; vendor research, so treat its case results as direction, not benchmarks. https://www.curinos.com/insights/curinos-perspective-who-wins-next-deposit-dollar-7-takeaways
